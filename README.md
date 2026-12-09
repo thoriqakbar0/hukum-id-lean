@@ -8,7 +8,7 @@ Every runnable rule is anchored to official promulgated sources, tested on bound
 
 When people hear "compile the law in Lean," they usually picture software that takes a statute and a set of facts, applies the thresholds and exceptions, and prints a clause-backed answer. Most legal-code projects stop much earlier—parsing outlines and checking that citations point to real sections.
 
-In [*what it would mean to compile the law*](https://michaelbommarito.com/blog/compiling-the-law/), Michael Bommarito separates those jobs into five levels so a citation linker is not mistaken for an executable legal engine. His audit of Lexifina's U.S. release shows why: across 302,443 sections and over a million checked references, Lean verified structural links while the operative clauses stayed in plain text—1,514 of 1,516 semantic flags came from an LLM pass, 2 were mechanical, and 0 were proved in Lean.
+In [*what it would mean to compile the law*](https://michaelbommarito.com/blog/compiling-the-law/), Michael Bommarito separates those jobs into five levels so a citation linker is not mistaken for an executable legal engine.
 
 Both a citation linker and an executable calculator are useful. Calling one the other just hides where translation bugs and open legal judgments live.
 
