@@ -96,3 +96,26 @@ example : explain (some .entity) (some .claimedUnverified) = .error .unverifiedN
 example : explain (some .entity) none = .error .missingNoticeFacts := rfl
 example : explain none (some .notClaimed) = .error .missingTaxpayer := rfl
 end KUPTraceTests
+
+namespace KUP43AHistoryTests
+open HukumID HukumID.Tax.KUP43AHistory
+
+example : select versions ⟨2021, 10, 29, 23, 59⟩ = .error .outsideSnapshot := rfl
+example : select versions firstCatalogMinute = .ok .hppSource := rfl
+example : select versions ⟨2024, 2, 13, 14, 53⟩ = .ok .hppSource := rfl
+example : select versions courtMinute = .ok .hppWithRecordedRuling := rfl
+example : select versions ⟨2024, 2, 13, 23, 59⟩ = .ok .hppWithRecordedRuling := rfl
+example : select versions endCatalogMinute = .error .outsideSnapshot := rfl
+example : select versions ⟨2024, 2, 30, 12, 0⟩ = .error .invalidStamp := rfl
+example : select [] courtMinute = .error .missingEvidence := rfl
+example : select (versions ++ versions) courtMinute = .error .overlappingEvidence := rfl
+example :
+    select [⟨enactedText, ⟨firstCatalogMinute.key, some endCatalogMinute.key⟩, .hppSource⟩] courtMinute =
+      .error .inconsistentEdition := rfl
+example :
+    select [⟨enactedText, ⟨courtMinute.key, some endCatalogMinute.key⟩, .hppWithRecordedRuling⟩] courtMinute =
+      .error .inconsistentEdition := rfl
+example : (evidence .hppWithRecordedRuling).base = enactedText := rfl
+example : (evidence .hppWithRecordedRuling).ruling.map (fun (_, _, conditions) => conditions.length) =
+    some 2 := rfl
+end KUP43AHistoryTests

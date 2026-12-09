@@ -1,0 +1,105 @@
+import HukumID.Source
+
+namespace HukumID.Tax.KUP43AHistory
+
+/-- Date and minute in WIB; the source documents do not establish seconds. -/
+structure Stamp where
+  year : Nat
+  month : Nat
+  day : Nat
+  hour : Nat := 0
+  minute : Nat := 0
+  deriving Repr
+
+private def leap (y : Nat) : Bool :=
+  y % 400 == 0 || (y % 4 == 0 && y % 100 != 0)
+
+private def daysInMonth (y m : Nat) : Nat :=
+  match m with
+  | 2 => if leap y then 29 else 28
+  | 4 | 6 | 9 | 11 => 30
+  | _ => 31
+
+def Stamp.key (d : Stamp) : Nat :=
+  ((((d.year * 100 + d.month) * 100 + d.day) * 100 + d.hour) * 100 + d.minute)
+
+def Stamp.valid (d : Stamp) : Bool :=
+  decide (0 < d.year ∧ d.year ≤ 9999 ∧ 0 < d.month ∧ d.month ≤ 12 ∧
+    0 < d.day ∧ d.day ≤ daysInMonth d.year d.month ∧ d.hour < 24 ∧ d.minute < 60)
+
+def enactedText : Citation :=
+  ⟨"UU 7/2021", "Pasal 2 angka 13; KUP Pasal 43A, PDF pp. 28–29",
+    "https://pajak.go.id/berkas/peraturan/BG15zk0dVk/naskah#page=28"⟩
+
+def promulgation : Citation :=
+  ⟨"UU 7/2021", "Pasal 19 and promulgation block, PDF pp. 103–104",
+    "https://pajak.go.id/berkas/peraturan/BG15zk0dVk/naskah#page=103"⟩
+
+def courtOrder : Citation :=
+  ⟨"Putusan MK 83/PUU-XXI/2023", "Amar items 2 and 3, PDF pp. 257–258",
+    "https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_9609_1707811688.pdf#page=257"⟩
+
+def pronouncementSource : Citation :=
+  ⟨"Putusan MK 83/PUU-XXI/2023", "Closing block: public pronouncement completed at 14:54 WIB, PDF p. 276",
+    "https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_9609_1707811688.pdf#page=276"⟩
+
+inductive Edition where
+  | hppSource
+  | hppWithRecordedRuling
+  deriving DecidableEq, Repr
+
+/-- Pointer to source conditions, never a Boolean about the legality of a real act. -/
+inductive Condition where
+  | para1NoCoerciveMeasuresInPreliminaryExamination
+  | para4LimitsOnDelegationCoerciveMeasuresAndTaxpayerRights
+  deriving DecidableEq, Repr
+
+structure Evidence where
+  base : Citation
+  dating : Citation
+  ruling : Option (Citation × Citation × List Condition)
+  deriving Repr
+
+def evidence : Edition → Evidence
+  | .hppSource => ⟨enactedText, promulgation, none⟩
+  | .hppWithRecordedRuling =>
+    ⟨enactedText, promulgation, some (courtOrder, pronouncementSource,
+      [.para1NoCoerciveMeasuresInPreliminaryExamination,
+       .para4LimitsOnDelegationCoerciveMeasuresAndTaxpayerRights])⟩
+
+/-- The day after recorded promulgation; do not guess an intraday time. -/
+def firstCatalogMinute : Stamp := ⟨2021, 10, 30, 0, 0⟩
+def courtMinute : Stamp := ⟨2024, 2, 13, 14, 54⟩
+/-- A deliberately bounded historical demonstration, not an expiry date. -/
+def endCatalogMinute : Stamp := ⟨2024, 2, 14, 0, 0⟩
+
+def versions : List (Version Edition) :=
+  [⟨enactedText, ⟨firstCatalogMinute.key, some courtMinute.key⟩, .hppSource⟩,
+   ⟨courtOrder, ⟨courtMinute.key, some endCatalogMinute.key⟩, .hppWithRecordedRuling⟩]
+
+inductive Unknown where
+  | invalidStamp
+  | outsideSnapshot
+  | missingEvidence
+  | overlappingEvidence
+  | inconsistentEdition
+  deriving DecidableEq, Repr
+
+/-- Select evidence recorded in this bounded fixture, not law applicable to a case.
+If the known ruling entry is missing, the resolver will not silently use the old text. -/
+def select (records : List (Version Edition)) (d : Stamp) : Except Unknown Edition :=
+  let k := d.key
+  if !d.valid then .error .invalidStamp
+  else if k < firstCatalogMinute.key || k ≥ endCatalogMinute.key then .error .outsideSnapshot
+  else match resolveAt records k with
+    | .noMatch => .error .missingEvidence
+    | .ambiguous .. => .error .overlappingEvidence
+    | .one v =>
+      let expected := if k < courtMinute.key then Edition.hppSource else .hppWithRecordedRuling
+      if v.value != expected || v.source != (if expected = .hppSource then enactedText else courtOrder)
+        then .error .inconsistentEdition else .ok v.value
+
+def asOf (d : Stamp) : Except Unknown Evidence :=
+  (select versions d).map evidence
+
+end HukumID.Tax.KUP43AHistory

@@ -18,7 +18,15 @@ One bounded rule family per batch. Use the [compilation checklist](compiling-law
 - **Try it:** `lake exe kup3 entity verified 2` traces 4 + 2 = 6 months. `lake exe kup3 entity unverified` abstains rather than assuming no extension.
 - **Review:** no independent legal review or current applicability determination. Excludes holidays, relief, deciding whether a return is owed, and deciding whether a notice qualifies.
 
+## Batch 3: KUP Pasal 43A version-evidence fixture
+
+- **Stable citation:** UU 6/1983 (KUP) Pasal 43A. The [historical HPP wording](https://pajak.go.id/berkas/peraturan/BG15zk0dVk/naskah#page=28) and the [court's operative order](https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_9609_1707811688.pdf#page=257) are separate sources. The court conditions the reading of ayat (1) on the absence of coercive measures and gives a conditioned reading of the delegation in ayat (4), addressing coercive measures and taxpayer rights. Use the exact order for legal interpretation.
+- **Evidence dates:** HPP [Pasal 19 and promulgation block](https://pajak.go.id/berkas/peraturan/BG15zk0dVk/naskah#page=103) record 29 October 2021 without a time. The court [closing block](https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_9609_1707811688.pdf#page=276) records public pronouncement completed on 13 February 2024 at 14:54 WIB, distinct from the deliberation date. The fixture intentionally starts on 30 October 2021, records the court overlay at that minute, and stops at midnight after the pronouncement day. Those bounds limit the software dataset; they do not decide legal applicability, retroactivity, the exact second of effect, or expiry.
+- **Source pins:** HPP archive SHA-256 is in the [HPP manifest](../corpus/tax/hpp-2021-amendments.json); MK PDF SHA-256 `2821b1c07b3d244aea900a273f6caff219febe1bd185318bd0eba0062bb4f485`. Original HPP evidence remains attached after the court overlay. This two-source fixture is not a reconstruction from the 2007 text, a complete current consolidation, or a review of implementing regulations.
+- **Checks:** Lean evaluates moments before and on the recorded boundary, distinguishes missing and overlapping entries, and rejects an unconditioned HPP entry or a wrong source at the ruling boundary. No predicate decides whether a real act is coercive, violates a right, or is lawful.
+- **Try it in Lean:** `#eval HukumID.Tax.KUP43AHistory.asOf ⟨2024, 2, 13, 14, 54⟩` after importing `HukumID.Tax.KUP43AHistory`. Version-evidence coverage only; no added substantive executable provision group or independent legal review.
+
 ## Next batches
 
-1. Point-in-time versions: distinguish original HPP, any dated official consolidation, and later operative amendments or court holdings, starting with a narrow KUP fixture. Check that the resolver refuses missing or overlapping sources.
-2. Expand to other deterministic tax and deadline rules before broad judgment-dependent areas. Keep source, indexed, typed, executable, and legal-review coverage separate.
+1. Add a coverage scorecard for a dated slice, tracking indexed citations, scoped executable behavior, complete executable behavior and independent review separately.
+2. Expand deterministic tax and deadline rules, reconciling later sources before making current-applicability claims.
