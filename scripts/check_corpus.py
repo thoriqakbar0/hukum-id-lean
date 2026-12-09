@@ -17,6 +17,9 @@ for r in data:
     mod = (root / r["module"]).resolve()
     assert mod.is_relative_to(root / "HukumID") and mod.suffix == ".lean", mod
     assert re.search(r"(?m)^def " + re.escape(r["declaration"]) + r"\b", mod.read_text()), r["id"]
-for p in [root / "HukumID.lean", root / "HukumIDTests.lean", root / "LawLint.lean", *(root / "HukumID").rglob("*.lean")]:
+lean_files = [root / "HukumID.lean"]
+for directory in ("HukumID", "app", "test"):
+    lean_files.extend((root / directory).rglob("*.lean"))
+for p in lean_files:
     assert not re.search(r"\b(?:sorry|admit|axiom|native_decide)\b", p.read_text()), p
 print(f"{len(data)} provision entries checked")

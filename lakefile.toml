@@ -7,15 +7,19 @@ name = "HukumID"
 
 [[lean_lib]]
 name = "HukumIDTests"
+srcDir = "test"
 
 [[lean_exe]]
 name = "lawlint"
 root = "LawLint"
+srcDir = "app"
 
 [[lean_exe]]
 name = "pph17"
 root = "PPh17Main"
+srcDir = "app"
 
 [[lean_exe]]
 name = "kup3"
 root = "KUP3Main"
+srcDir = "app"

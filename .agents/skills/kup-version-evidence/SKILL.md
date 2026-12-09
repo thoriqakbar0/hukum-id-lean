@@ -11,7 +11,7 @@ Use Lean because the risk is a silent fallback in a function already written in 
 
 - Implementation and proof: [KUP43AHistory.lean](../../../HukumID/Tax/KUP43AHistory.lean), declarations `select`, `select_requires_court_source`, and `asOf`. `select` delegates uniqueness to `resolveAt` in [Source.lean](../../../HukumID/Source.lean).
 - Evidence and bounds: [batch 3](../../../docs/lean-batches.md). Compare the original source to the court's operative order. The minute key orders a deliberately bounded snapshot; it does not decide when the law binds a real case.
-- Checks: [HukumIDTests.lean](../../../HukumIDTests.lean), `KUP43AHistoryTests`. Run `lake build HukumIDTests` for a fast proof check and `bash scripts/check.sh` before landing. No hosted CI.
+- Checks: [HukumIDTests.lean](../../../test/HukumIDTests.lean), `KUP43AHistoryTests`. Run `lake build HukumIDTests` for a fast proof check and `bash scripts/check.sh` before landing. No hosted CI.
 
 ## Make the check fail once
 
