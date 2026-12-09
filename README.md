@@ -1,4 +1,4 @@
-# Hukum ID Lean
+# Hukum Indonesia Lean
 
 Find Indonesian laws and run a few historical rules in Lean 4.
 
