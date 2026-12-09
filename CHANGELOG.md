@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose a source-linked historical PPh Pasal 17 trace with per-bracket arithmetic, typed abstentions, and offline boundary checks.
+
 - Add a national instrument inventory from the official Ditjen PP catalog and a separately pinned as-enacted discovery index, with offline lookup and checks.
 
 - Index all 30 amendment instructions for KUP and PPh in UU HPP Articles 2–3 with pinned-source PDF pointers and generated Lean records.

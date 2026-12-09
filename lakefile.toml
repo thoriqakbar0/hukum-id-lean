@@ -11,3 +11,7 @@ name = "HukumIDTests"
 [[lean_exe]]
 name = "lawlint"
 root = "LawLint"
+
+[[lean_exe]]
+name = "pph17"
+root = "PPh17Main"

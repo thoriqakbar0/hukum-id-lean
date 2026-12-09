@@ -12,6 +12,16 @@ An article-by-article Lean 4 formalization of Indonesian law, starting with legi
 
 `hppTax ⟨250_000_000⟩` means “run this historical rate schedule on Rp250 million of **already determined taxable income**.” It does not mean Rp250 million of salary, revenue, or cash due. `forYear 2023 ... = none` means “not in this catalog,” not “no tax” or “the law expired.”
 
+## Lean batches
+
+The [batch ledger](docs/lean-batches.md) tracks what can run, what remains out of scope, and which sources support it. The historical PPh Pasal 17 batch has a reproducible trace:
+
+```sh
+lake exe pph17 2022 60001000
+```
+
+It prints the rounded PKP, taxable amount and contribution per bracket, total under the specified schedule, and the exact source pages. Missing facts and unmodeled years are separate outcomes.
+
 ## National instrument inventory
 
 The [national inventory](docs/national-inventory.md) lists **9,834 distinct official catalog links** across UU, Perppu, PP, and Perpres. A separate pinned discovery index points to 6,978 as-enacted instrument entries and their section files. These sources overlap; do not add the counts. Neither is a current-law consolidation or a count of executable Lean rules.
