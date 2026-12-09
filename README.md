@@ -27,7 +27,7 @@ one the other hides where translation bugs and open legal judgments live.
 
 This repository is built around four convictions drawn from that split:
 
-1. **Pin promulgated sources, not just scrapes.** Editorial consolidations and
+1. **Pin sources, not just scrapes.** Editorial consolidations and
    scraped copies are convenient for discovery, but they drift. While sourcing
    the 2022 PPh annual balance slice, comparing official copies of UU 10/1994
    turned up a real discrepancy: the Ministry of Finance's 1994 JDIH HTML
@@ -37,7 +37,7 @@ This repository is built around four convictions drawn from that split:
    cite the underlying amendment instruments directly and treat consolidations
    as cross-checks.
 2. **Keep discovery separate from executable coverage.** Indexing thousands of
-   statutes tells you where to look, not what software can run. Overlapping
+   statutes tells need to be further verified. Overlapping
    indexes are never added together, and an indexed article never counts as a
    compiled rule.
 3. **Make abstention a first-class answer.** Treating an unverified tax credit
