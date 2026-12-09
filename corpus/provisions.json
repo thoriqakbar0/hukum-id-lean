@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ID:UU:2011:12:7",
+    "url": "https://peraturan.bpk.go.id/Details/39188/uu-no-12-tahun-2011",
+    "pinpoint": "Pasal 7 ayat (1)-(2); lihat juga riwayat perubahan UU 15/2019 dan UU 13/2022",
+    "module": "HukumID/Legislation/Hierarchy.lean",
+    "declaration": "rank",
+    "coverage": "scoped",
+    "limits": "Ranks the enumerated types only, does not determine actual validity or conflict outcomes."
+  },
+  {
+    "id": "ID:UU:2011:12:8:2",
+    "url": "https://peraturan.bpk.go.id/Details/39188/uu-no-12-tahun-2011",
+    "pinpoint": "Pasal 8 ayat (2)",
+    "module": "HukumID/Legislation/Hierarchy.lean",
+    "declaration": "recognitionCriterion",
+    "coverage": "scoped",
+    "limits": "Assumes Article 8(1) coverage and externally established authority/order facts."
+  },
+  {
+    "id": "ID:UU:2021:7:3:7:PPH17:1:a",
+    "url": "https://www.pajak.go.id/sites/default/files/2021-12/Salinan%20UU%20Nomor%207%20Tahun%202021.pdf#page=56",
+    "pinpoint": "Pasal 3 angka 7, perubahan UU PPh Pasal 17 ayat (1) huruf a",
+    "module": "HukumID/Tax/PPh17.lean",
+    "declaration": "hppTax",
+    "coverage": "scoped",
+    "limits": "Rates for domestic individuals on already determined annual taxable income, historical HPP text."
+  },
+  {
+    "id": "ID:UU:2021:7:3:7:PPH17:4",
+    "url": "https://www.pajak.go.id/sites/default/files/2021-12/Salinan%20UU%20Nomor%207%20Tahun%202021.pdf#page=57",
+    "pinpoint": "Pasal 3 angka 7, UU PPh Pasal 17 ayat (4)",
+    "module": "HukumID/Tax/PPh17.lean",
+    "declaration": "rounded",
+    "coverage": "scoped",
+    "limits": "Nonnegative whole-rupiah PKP input."
+  },
+  {
+    "id": "ID:UU:2021:7:17:1",
+    "url": "https://www.pajak.go.id/sites/default/files/2021-12/Salinan%20UU%20Nomor%207%20Tahun%202021.pdf",
+    "pinpoint": "UU HPP Pasal 17 ayat (1), mulai berlaku pada Tahun Pajak 2022",
+    "module": "HukumID/Tax/PPh17.lean",
+    "declaration": "knownVersions",
+    "coverage": "partial",
+    "limits": "Only 2022 tested by the year-aware interface. Not an assertion about statutory expiry."
+  }
+]

@@ -1,0 +1,13 @@
+name = "hukum_id"
+version = "0.1.0"
+defaultTargets = ["HukumID", "HukumIDTests"]
+
+[[lean_lib]]
+name = "HukumID"
+
+[[lean_lib]]
+name = "HukumIDTests"
+
+[[lean_exe]]
+name = "lawlint"
+root = "LawLint"
