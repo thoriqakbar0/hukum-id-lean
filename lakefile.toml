@@ -23,3 +23,8 @@ srcDir = "app"
 name = "kup3"
 root = "KUP3Main"
 srcDir = "app"
+
+[[lean_exe]]
+name = "pphbalance"
+root = "PPhAnnualBalanceMain"
+srcDir = "app"
