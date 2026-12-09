@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replace the repo-local P-stack copy with a focused KUP version-evidence skill and a quantified Lean proof.
+
 - Add a pinned LawCodex Pasal discovery index with line pointers, duplicate visibility, and no-text offline checks.
 
 - Add a bounded KUP Pasal 43A source timeline that retains the HPP text and records the MK ruling separately.
