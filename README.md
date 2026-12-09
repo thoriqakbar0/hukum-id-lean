@@ -47,10 +47,8 @@ a synthetic draft deleting the target fails. Both results are checked by Lean.
 Unindexed targets and duplicate targets are reported separately. This does
 not flag a real drafting fault or claim an inventory of all references.
 
-The architecture follows the separation in [Lexifina’s US project](https://github.com/lexifina/lean-us-law):
-dated source corpus → provision and reference graph → checked findings →
-separately reviewed interpretations. [Lexifina’s Indonesian corpus](https://github.com/lexifina/indonesia-law)
-is an ingestion candidate, not authority: its national README describes
-most acts as enacted, without consolidated amendments and court decisions.
-Pin an upstream commit and verify a tax sample against official sources before
-ingesting; do not treat an omitted reference as broken outside a reviewed scope.
+## Project methodology
+
+[Compilation guidelines](docs/compiling-law.md) apply [Bommarito’s framework](https://michaelbommarito.com/blog/compiling-the-law/): source provenance, structural links, typed meaning, executable rules, and human judgment are distinct. A passed Lean build is evidence about an encoded model, not proof of legal fidelity. Coverage and review are reported separately.
+
+[Lexifina’s Indonesian corpus](https://github.com/lexifina/indonesia-law) is a discovery candidate for the source and linking layers, not the project’s semantic standard or a substitute for promulgated texts. Pin and cross-check any imported material before using it.
