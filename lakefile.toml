@@ -1,6 +1,6 @@
 name = "hukum_id"
 version = "0.1.0"
-defaultTargets = ["HukumID", "HukumIDTests"]
+defaultTargets = ["HukumID", "HukumIDTests", "KUP3DateTests"]
 
 [[lean_lib]]
 name = "HukumID"
@@ -27,4 +27,18 @@ srcDir = "app"
 [[lean_exe]]
 name = "pphbalance"
 root = "PPhAnnualBalanceMain"
+srcDir = "app"
+
+[[lean_exe]]
+name = "kup3date"
+root = "KUP3DateMain"
+srcDir = "app"
+
+[[lean_lib]]
+name = "KUP3DateTests"
+srcDir = "test"
+
+[[lean_exe]]
+name = "ppn"
+root = "PPNMain"
 srcDir = "app"

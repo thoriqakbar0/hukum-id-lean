@@ -73,3 +73,66 @@ balance_error 1 'Unknown: eligible credit evidence is unverified.' 2022 0 unveri
 balance_error 1 'Unknown: credit tax year 2021 differs from balance tax year 2022.' 2022 0 verified 2021 0
 balance_error 1 'Unknown: tax year outside this model (2022 only).' 2023 0 verified 2023 0
 balance_error 2 'Usage: lake exe pphbalance' 2022 0 verified 2022 -1
+
+kup_date="$(lake exe kup3date 2022-12-31 verified 2023-04-30 2023-05-15)"
+grep -Fxq 'Baseline deadline: 2023-04-30 (expiry 24:00 WIB)' <<<"$kup_date"
+grep -Fxq 'Modeled deadline: 2023-05-15' <<<"$kup_date"
+grep -Fq 'PER-21/PJ/2009' <<<"$kup_date"
+grep -Fq '243~PMK.03~2014Per.htm' <<<"$kup_date"
+grep -Fq 'Pasal 16A(1)' <<<"$kup_date"
+grep -Fq 'SP-17' <<<"$kup_date"
+kup_date_cap="$(lake exe kup3date 2022-12-31 verified 2023-01-01 2023-06-30)"
+grep -Fxq 'Modeled deadline: 2023-06-30' <<<"$kup_date_cap"
+kup_date_none="$(lake exe kup3date 2022-12-31 none)"
+grep -Fxq 'Modeled deadline: 2023-04-30' <<<"$kup_date_none"
+kup_date_error() {
+  local expected_status="$1" expected="$2" output status=0
+  shift 2
+  output="$(lake exe kup3date "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$expected" <<<"$output"
+}
+kup_date_error 1 'missing extension notice facts' 2022-12-31
+kup_date_error 1 'not been independently verified' 2022-12-31 unverified
+kup_date_error 1 'missing calendar coverage' 2023-12-31 none
+kup_date_error 1 'must be after year-end' 2022-12-31 verified 2022-12-31 2023-06-30
+kup_date_error 1 'after 2023-04-30' 2022-12-31 verified 2023-05-01 2023-06-30
+kup_date_error 1 'through-date must be after' 2022-12-31 verified 2023-04-30 2023-04-30
+kup_date_error 1 'exceeds 2023-06-30' 2022-12-31 verified 2023-04-30 2023-07-01
+kup_date_error 2 'Invalid canonical Gregorian date' 2022-12-31 verified 2023-02-29 2023-06-30
+kup_date_error 2 'Invalid canonical Gregorian date' 2022-12-31 verified 2023-4-30 2023-06-30
+kup_date_error 2 'Usage:' 2022-12-31 verified 2023-04-30
+kup_date_error 2 'Invalid canonical Gregorian date' 2022-12-31 verified 2023-13-01 2023-06-30
+kup_date_error 1 'missing calendar coverage' 2024-02-29 none
+
+# UU 42/2009, Penjelasan Pasal 8A(1), example (a).
+ppn_example="$(lake exe ppn 2010-04 ordinary 25000000)"
+grep -Fxq 'Output PPN: Rp2500000' <<<"$ppn_example"
+grep -Fxq 'Rate: 10%' <<<"$ppn_example"
+grep -Fq '#page=48' <<<"$ppn_example"
+grep -Fq '#page=12' <<<"$ppn_example"
+grep -Fq '#page=13' <<<"$ppn_example"
+
+for pair in "0 0" "10 1"; do
+  read -r base tax <<<"$pair"
+  trace="$(lake exe ppn 2010-04 ordinary "$base")"
+  grep -Fxq "Output PPN: Rp$tax" <<<"$trace"
+done
+
+ppn_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppn "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+ppn_error 1 missingPeriod
+ppn_error 1 unsupportedPeriod 2010-03 ordinary 25000000
+ppn_error 1 unsupportedPeriod 2010-05 ordinary 25000000
+ppn_error 1 missingRegime 2010-04
+ppn_error 1 unsupportedRegime 2010-04 other 25000000
+ppn_error 1 missingBase 2010-04 ordinary
+ppn_error 1 fractionalRupiah 2010-04 ordinary 9
+ppn_error 1 fractionalRupiah 2010-04 ordinary 11
+ppn_error 2 'Invalid input' 2010-13 ordinary 25000000
+ppn_error 2 'Invalid input' 2010-04 ordinary -10

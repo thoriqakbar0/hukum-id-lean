@@ -8,31 +8,18 @@
 | Case composition | [PPhAnnualBalance.lean](../HukumID/Tax/PPhAnnualBalance.lean), [PPh17Trace.lean](../HukumID/Tax/PPh17Trace.lean) | Check case scope before applying facts. Carry the applied inputs, result, year, and source citations into the trace. |
 | CLI | [PPhAnnualBalanceMain.lean](../app/PPhAnnualBalanceMain.lean) | Parse input, invoke the case, and render the trace or typed abstention. Keep published CLI contracts stable. |
 
-## Sequence for the next slices
+The [2022 KUP calendar case](kup-calendar.md) reuses the relative-period
+model for entities and adds dated notice evidence and a historical Sunday cutoff.
 
-1. **KUP calendar and extension.** Start from the [Pasal 3 relative-period
-   model](../HukumID/Tax/KUP3.lean). Pin the historical calendar, extension
-   notification, and any day-shift provisions for a chosen case. Add typed
-   year-end dates and verified notice facts, with an abstention when the
-   relevant calendar or notice evidence is missing. Keep month arithmetic
-   pure and compose it with the existing relative-period result. Check month
-   ends and leap days, notice timing immediately before, at, and after the
-   applicable boundary, and the two-month cap. Exercise the dated case through
-   a CLI without changing the relative-period command.
-2. **Legislation and version conflicts.** Extend the existing
-   [KUP 43A overlay fixture](../HukumID/Tax/KUP43AHistory.lean) with sourced
-   commencement or transition boundaries before adding broader conflict
-   rules. Use synthetic gap and overlap examples to show when a selector
-   abstains, alongside a dated before-and-after official example. Keep
-   [hierarchy](../HukumID/Legislation/Hierarchy.lean) and
-   [reference integrity](../HukumID/Legislation/ReferenceLint.lean) as structural
-   checks. Require explicit authority and a scoped rule for resolving a
-   conflict, including any special rule or court overlay.
-3. **Further taxes.** Add one bounded case at a time, starting with an
-   ordinary PPN transaction with a supplied tax base and one evidenced rate
-   schedule. Define its own base, period and regime types, prove its arithmetic,
-   and test an official example plus a rate or scope boundary through its
-   entry point. Reuse citations, version resolution, and the trace pattern.
-   Keep PPN and PPh credit eligibility in their respective tax modules.
+The [KUP Pasal 43A timeline](lean-batches.md#batch-3-kup-pasal-43a-version-evidence-fixture)
+checks statutory succession and a court-conditioned edition. A new conflict rule
+needs evidence identifying the competing provisions, the relevant dates, and
+the authority that resolves that particular conflict. The selector abstains on
+overlapping records. Hierarchy rank alone supplies no tie-breaker.
+
+The [April 2010 PPN transaction](lean-batches.md#batch-6-output-ppn-on-one-domestic-sale-of-goods)
+uses its own selling-price base, tax period and regime. Its source-linked
+result ends at the seller's output tax for one supply. Computing a period
+balance would require separate evidence for input PPN and credit eligibility.
 
 Extract shared code when two implemented cases establish the same contract.

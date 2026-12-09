@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add `ppn` to replay the statutory domestic sale example at the April 2010 rate of 10% on a supplied VAT-exclusive selling price.
+
+- Extend KUP Pasal 43A source selection across HPP promulgation, with explicit abstention for minute-level queries on 29 October 2021.
+
+- Add `kup3date` for the 2022 calendar-year entity filing deadline and the dates of a verified first extension notice.
+
+- Add a dated, page-by-page coverage scorecard for all 20 citation leaves of KUP Pasal 3 in UU 28/2007.
+
 - Add a historical 2022 annual PPh balance trace for ordinary full-year domestic individuals using supplied PKP and verified same-year eligible credits.
 
 - Replace the repo-local P-stack copy with a focused KUP version-evidence skill and a quantified Lean proof.

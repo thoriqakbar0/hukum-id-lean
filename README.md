@@ -26,7 +26,7 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 | **L0 — Source** | Official text, editions, provenance | **9,834** distinct [Ditjen PP catalog](docs/national-inventory.md) URLs, pinned SHA-256 digests, plus separate [Lexifina](docs/national-inventory.md) and [LawCodex](docs/lawcodex-index.md) discovery indexes | Complete national inventory, current law in force, or clean OCR |
 | **L1 — Structure** | Hierarchies, amendments, citations | [UU 12/2011 hierarchy](HukumID/Legislation/Hierarchy.lean), [Pasal 8(1) → 7(1) reference lint](HukumID/Legislation/ReferenceLint.lean), **30** [UU HPP Pasal 2–3 amendment pointers](HukumID/Tax/HPPIndex.lean), and the [KUP Pasal 43A timeline](HukumID/Tax/KUP43AHistory.lean) | Validity of every regulation or substantive meaning |
 | **L2 — Typed meaning** | Units, bounds, dates, evidence states | Whole-rupiah `PKP`, inclusive/exclusive brackets, WIB timestamps, half-open `Window` ranges, and typed evidence states | Full statute coverage or automatic extraction from prose |
-| **L3 — Executable model** | Deterministic evaluation and proofs | Three historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
+| **L3 — Executable model** | Deterministic evaluation and proofs | Five historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean), [dated KUP extensions](docs/kup-calendar.md), and [output PPN](HukumID/Tax/PPN.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
 | **L4 — Judgment & weight** | Disputed facts and legal authority | Explicit `Unknown` / `Abstention` outputs and clause traces so callers see every assumption | Legal authority, fact-finding, or independent legal review (**0** entries reviewed) |
 
 ## What works today
@@ -37,19 +37,21 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 - **Discovery indexes:** Pinned snapshots of the Lexifina Indonesia archive (**6,978** instrument paths, **125,075** Pasal-shaped files) and [LawCodex](docs/lawcodex-index.md) (**9,797** documents, **181,000** distinct body Pasal labels). Kept separate from official totals because they overlap; LawCodex preserves repeated body headings (**9,102**) and separates Penjelasan/Lampiran headings (**102,296**).
 - **Hierarchy & citation linting ([UU 12/2011, Pasal 7–8](HukumID/Legislation/Hierarchy.lean) · [ReferenceLint](HukumID/Legislation/ReferenceLint.lean)):** Models the seven statutory levels (`UUD 1945` to `Perda Kabupaten/Kota`, with `UU` and `Perppu` sharing a rank), proves strict ordering, and distinguishes `.targetNotInSnapshot` from `.targetOutsideCoverage`.
 - **Amendment index ([UU HPP, Pasal 2–3](HukumID/Tax/HPPIndex.lean)):** All **30** numbered amendment instructions (**19** KUP, **11** PPh) with pinned PDF page pointers and contiguous-numbering proofs.
-- **Point-in-time court overlay ([KUP Pasal 43A](HukumID/Tax/KUP43AHistory.lean)):** Tracks the UU HPP text separately from Constitutional Court ruling **Putusan MK 83/PUU-XXI/2023** (13 February 2024, 14:54 WIB). Lean proves `select_requires_court_source`: any in-scope lookup at or after that timestamp must resolve uniquely to the court-conditioned edition.
+- **Point-in-time court overlay ([KUP Pasal 43A](HukumID/Tax/KUP43AHistory.lean)):** Selects the 2007 wording on 28 October 2021 and the HPP wording from 30 October. Minute-level lookups on 29 October abstain because the promulgation record gives only the day. The model retains the HPP text alongside Constitutional Court ruling **Putusan MK 83/PUU-XXI/2023** (13 February 2024, 14:54 WIB). Lean proves `select_requires_court_source`: any successful in-scope lookup at or after that timestamp must resolve uniquely to the court-conditioned edition.
 
 ### Executable historical tax rules (Levels 2–3)
 
 - **PPh Pasal 17 schedule ([Model](HukumID/Tax/PPh17.lean) · [Trace](HukumID/Tax/PPh17Trace.lean)):** Full-year 2022 domestic individuals on nonnegative whole-rupiah PKP. Rounds down to whole thousands (`Pasal 17(4)`) and applies the five UU HPP marginal brackets (5%–35%). Proves monotonicity (`hppTax_monotone`), rounding bounds (`rounded_gap`), and trace equivalence (`trace_total`).
 - **2022 PPh annual balance ([Case](HukumID/Tax/PPhAnnualBalance.lean) · [Arithmetic](HukumID/Tax/PPhAnnualBalanceRule.lean) · [Notes](docs/pph-annual-balance.md)):** Composes Pasal 17 with Pasal 28(1), 28A, and 29, replaying DJP's *Konsultan, Contoh 1* (Rp74,575,000 PKP → Rp5,186,250 tax → Rp3,038,250 shortfall after Rp2,148,000 verified credits). Proves exact trichotomy and rupiah conservation (`classify_conserves`).
-- **KUP Pasal 3 filing period ([Model](HukumID/Tax/KUP3.lean)):** Covers **3 of 20** citation leaves in UU 28/2007 (`(3)(b)`, `(3)(c)`, `(4)`): 3 months for individuals, 4 months for entities, plus up to 2 extra months for an externally verified extension notice (`extension_bounded`).
+- **KUP Pasal 3 filing period ([Model](HukumID/Tax/KUP3.lean)):** Covers [**3 of 20** citation leaves](docs/coverage.md#kup-pasal-3-coverage-scorecard) in UU 28/2007 (`(3)(b)`, `(3)(c)`, `(4)`): 3 months for individuals, 4 months for entities, plus up to 2 extra months for an externally verified extension notice (`extension_bounded`).
+- **[2022 entity filing date](docs/kup-calendar.md)**. The ordinary deadline was Sunday, 30 April 2023. A verified first notice received that day and specifying 15 May gives a 15 May deadline. The two-month ceiling is 30 June.
+- **[April 2010 output PPN](docs/lean-batches.md#batch-6-output-ppn-on-one-domestic-sale-of-goods)**. A PKP sells taxable goods domestically for Rp25,000,000 before PPN. The model reproduces the statutory example’s Rp2,500,000 output tax and abstains when the calculation would require fractional-rupiah rounding.
 
 ### Boundaries and abstention
 
 - [Source.lean](HukumID/Source.lean) returns `.noMatch`, `.one`, or `.ambiguous` from `resolveAt`, so overlapping versions never silently fall back to list order.
 - CLI tools exit with code `1` and a typed abstention message on out-of-scope years (`pph17 2023 0`), unverified or mismatched-year credits (`pphbalance ... verified 2021 ...`), or unverified/over-cap extensions (`kup3 entity unverified`, `kup3 entity verified 3`).
-- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, mapping months to calendar dates across holidays, and applying court standards. All **7** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
+- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **9** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
 
 ## Try it
 
@@ -60,6 +62,8 @@ Requires [Elan](https://github.com/leanprover/elan) and Python 3:
 lake exe pph17 2022 60001000
 lake exe pphbalance 2022 74575000 verified 2022 2148000
 lake exe kup3 entity verified 2
+lake exe kup3date 2022-12-31 verified 2023-04-30 2023-05-15
+lake exe ppn 2010-04 ordinary 25000000
 
 # Typed abstentions instead of silent defaults (exit code 1)
 lake exe pph17 2023 0
@@ -89,6 +93,6 @@ Just as `mathlib` made mathematics machine-checkable piece by piece on top of Le
 - [Coverage plan](docs/coverage.md) — corpus order, denominator rules, and clause acceptance standards.
 - [Lean batch ledger](docs/lean-batches.md) — provenance, proof scope, and exclusions for implemented batches.
 - [2022 PPh annual balance notes](docs/pph-annual-balance.md) — amendment history, SHA-256 digests, and DJP fixture figures.
-- [Model boundaries](docs/model-boundaries.md) — reusable patterns and next planned slices (KUP calendar dates, version conflicts, bounded PPN).
+- [Model boundaries](docs/model-boundaries.md) — dated evidence, tax bases, and transaction scope.
 - [National instrument inventory](docs/national-inventory.md) and [LawCodex Pasal index](docs/lawcodex-index.md) — catalog counts and discovery snapshots.
 - [License](LICENSE)

@@ -61,5 +61,23 @@
     "declaration": "limitMonths",
     "coverage": "partial",
     "limits": "External verification of extension notice and prerequisites is assumed; no procedure or filing advice."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:7:1",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=12",
+    "pinpoint": "Pasal I angka 8, UU PPN Pasal 7 ayat (1)",
+    "module": "HukumID/Tax/PPN.lean",
+    "declaration": "knownVersions",
+    "coverage": "scoped",
+    "limits": "Ordinary rate in the April 2010 fixture only."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:8A:1",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=13",
+    "pinpoint": "Pasal I angka 10, UU PPN Pasal 8A ayat (1)",
+    "module": "HukumID/Tax/PPN.lean",
+    "declaration": "calculate",
+    "coverage": "scoped",
+    "limits": "Output PPN for an ordinary domestic cash sale of taxable goods with a supplied VAT-exclusive selling price and exact whole-rupiah result."
   }
 ]
