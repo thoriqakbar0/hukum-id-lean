@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an executable Legalese L4 mirror of the historical 2022 PPh annual balance with local Lean parity checks.
+
 - Add `ppn` to replay the statutory domestic sale example at the April 2010 rate of 10% on a supplied VAT-exclusive selling price. Thanks to @thoriqakbar0 for the historical PPN and KUP cases.
 
 - Extend KUP Pasal 43A source selection across HPP promulgation, with explicit abstention for minute-level queries on 29 October 2021.

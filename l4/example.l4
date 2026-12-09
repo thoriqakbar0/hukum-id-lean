@@ -1,0 +1,10 @@
+IMPORT pph_annual_balance
+
+-- DJP, Konsultan, Contoh 1. https://pajak.go.id/index.php/en/node/37829
+exampleFacts MEANS Facts WITH
+  taxYear IS JUST OF 2022
+  scope IS JUST OF OrdinaryDomesticIndividualFullYear
+  suppliedPkp IS JUST OF 74575000
+  evidence IS VerifiedCredits 2022 2148000
+
+#EVAL annualBalance exampleFacts

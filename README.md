@@ -92,6 +92,7 @@ Just as `mathlib` made mathematics machine-checkable piece by piece on top of Le
 - [Compilation acceptance criteria](docs/compiling-law.md) — how Levels 0–4 gate what counts as compiled.
 - [Coverage plan](docs/coverage.md) — corpus order, denominator rules, and clause acceptance standards.
 - [Lean batch ledger](docs/lean-batches.md) — provenance, proof scope, and exclusions for implemented batches.
+- [Legalese L4 annual balance](l4/README.md) — executable 2022 PPh mirror and local parity checks.
 - [2022 PPh annual balance notes](docs/pph-annual-balance.md) — amendment history, SHA-256 digests, and DJP fixture figures.
 - [Model boundaries](docs/model-boundaries.md) — dated evidence, tax bases, and transaction scope.
 - [National instrument inventory](docs/national-inventory.md) and [LawCodex Pasal index](docs/lawcodex-index.md) — catalog counts and discovery snapshots.
