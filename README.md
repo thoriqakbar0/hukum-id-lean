@@ -9,6 +9,7 @@ commands from the repository root:
 
 ```sh
 lake exe pph17 2022 60001000
+lake exe pphbalance 2022 74575000 verified 2022 2148000
 lake exe kup3 entity verified 2
 ```
 
@@ -17,6 +18,11 @@ lake exe kup3 entity verified 2
   The result is **Rp3,000,150**, with a breakdown by bracket and links to the
   source. Lean checks that higher PKP cannot lower the modeled tax.
   [Model](HukumID/Tax/PPh17.lean) · [Trace](HukumID/Tax/PPh17Trace.lean)
+- **PPh annual balance:** For an ordinary full-year domestic individual in
+  2022, the command takes already-determined PKP and an attested same-year
+  eligible credit total. This example reports a **Rp3,038,250 shortfall**.
+  The trace also supports exact balance and excess credits.
+  [Inputs, sources, and proof scope](docs/pph-annual-balance.md)
 - **KUP Pasal 3:** The historical annual-filing model starts at three months
   for individuals or four for entities. A verified two-month extension gives
   the entity in this example **six months after year-end**.

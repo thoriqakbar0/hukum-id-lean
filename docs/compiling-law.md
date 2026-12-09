@@ -19,4 +19,4 @@ This project adapts [Michael Bommarito’s five-level framework](https://michael
 
 ## Executable batches
 
-See the [batch ledger](lean-batches.md) for the historical PPh Pasal 17 implementation and the remaining work. The amendment index and reference linter are structural work. Executable models remain separate from independent legal review. Keep routine verification local with `bash scripts/check.sh`; GitHub Actions remains manual-only.
+See the [batch ledger](lean-batches.md) and [2022 PPh annual balance](pph-annual-balance.md) for implemented cases. The [model boundaries](model-boundaries.md) describe what later slices can reuse. The amendment index and reference linter are structural work. Executable models remain separate from independent legal review. Keep routine verification local with `bash scripts/check.sh`; GitHub Actions remains manual-only.

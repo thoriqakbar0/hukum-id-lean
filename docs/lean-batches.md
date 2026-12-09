@@ -26,6 +26,17 @@ One bounded rule family per batch. Use the [compilation checklist](compiling-law
 - **Checks:** Lean evaluates moments before and on the recorded boundary, distinguishes missing and overlapping entries, and rejects an unconditioned HPP entry or a wrong source at the ruling boundary. No predicate decides whether a real act is coercive, violates a right, or is lawful.
 - **Try it in Lean:** `#eval HukumID.Tax.KUP43AHistory.asOf ⟨2024, 2, 13, 14, 54⟩` after importing `HukumID.Tax.KUP43AHistory`. Version-evidence coverage only; no added substantive executable provision group or independent legal review.
 
+## Batch 4: historical individual PPh annual balance
+
+- **Executable scope:** 2022 ordinary full-year domestic individual, with
+  supplied PKP and a verified, same-tax-year eligible credit total.
+- **Provenance and evidence:** The [annual balance notes](pph-annual-balance.md)
+  pin the rate, credit, and comparison clauses and replay DJP's shortfall
+  example. Lean proves classification and conservation on whole rupiah.
+- **Review:** independent legal review has not been recorded. The model covers
+  the arithmetic balance and leaves PKP, eligibility, payment and filing dates,
+  and refund decisions outside its scope.
+
 ## Next batches
 
 1. Add a coverage scorecard for a dated slice, tracking indexed citations, scoped executable behavior, complete executable behavior and independent review separately.

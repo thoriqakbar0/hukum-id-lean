@@ -39,3 +39,37 @@ kup_unknown() {
 }
 kup_unknown 'Unknown: extension notice has not been independently verified.' entity unverified
 kup_unknown 'Unknown: claimed extension exceeds the two-month statutory cap.' entity verified 3
+
+balance_trace="$(lake exe pphbalance 2022 74575000 verified 2022 2148000)"
+grep -Fxq 'Historical annual PPh balance, tax year 2022' <<<"$balance_trace"
+grep -Fxq '15%: Rp14575000 -> Rp2186250' <<<"$balance_trace"
+grep -Fxq 'Modeled schedule total: Rp5186250' <<<"$balance_trace"
+grep -Fxq 'Attested eligible credits for 2022: Rp2148000' <<<"$balance_trace"
+grep -Fxq 'Shortfall (Pasal 29): Rp3038250' <<<"$balance_trace"
+grep -Fq 'Schedule: UU PPh as amended by UU 7/2021, UU HPP Pasal 3 angka 7' <<<"$balance_trace"
+grep -Fq 'Credits: UU 10/1994, Pasal I angka 31; UU PPh Pasal 28 ayat (1)' <<<"$balance_trace"
+grep -Fq 'uu10-1994.pdf#page=49' <<<"$balance_trace"
+grep -Fq 'Outcome comparison: UU 36/2008, Pasal I angka 22; UU PPh Pasal 29' <<<"$balance_trace"
+
+balance_exact="$(lake exe pphbalance 2022 0 verified 2022 0)"
+grep -Fxq 'Exact balance: Rp0' <<<"$balance_exact"
+grep -Fq 'UU PPh Pasal 28A' <<<"$balance_exact"
+grep -Fq 'UU PPh Pasal 29' <<<"$balance_exact"
+
+balance_excess="$(lake exe pphbalance 2022 74575000 verified 2022 5186251)"
+grep -Fxq 'Excess credits (Pasal 28A): Rp1' <<<"$balance_excess"
+grep -Fq 'Outcome comparison: UU 10/1994, Pasal I angka 32; UU PPh Pasal 28A' <<<"$balance_excess"
+grep -Fq 'uu10-1994.pdf#page=50' <<<"$balance_excess"
+
+balance_error() {
+  local expected_status="$1" expected="$2" output status=0
+  shift 2
+  output="$(lake exe pphbalance "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$expected" <<<"$output"
+}
+balance_error 1 'Unknown: missing eligible credit evidence.' 2022 0
+balance_error 1 'Unknown: eligible credit evidence is unverified.' 2022 0 unverified
+balance_error 1 'Unknown: credit tax year 2021 differs from balance tax year 2022.' 2022 0 verified 2021 0
+balance_error 1 'Unknown: tax year outside this model (2022 only).' 2023 0 verified 2023 0
+balance_error 2 'Usage: lake exe pphbalance' 2022 0 verified 2022 -1

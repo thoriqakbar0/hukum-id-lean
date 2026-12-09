@@ -6,3 +6,4 @@ import HukumID.Tax.HPPIndex
 import HukumID.Tax.KUP3
 import HukumID.Tax.PPh17Trace
 import HukumID.Tax.KUP43AHistory
+import HukumID.Tax.PPhAnnualBalance

@@ -119,3 +119,39 @@ example : (evidence .hppWithRecordedRuling).base = enactedText := rfl
 example : (evidence .hppWithRecordedRuling).ruling.map (fun (_, _, conditions) => conditions.length) =
     some 2 := rfl
 end KUP43AHistoryTests
+
+namespace HukumID.Tax.PPhAnnualBalance.Tests
+
+private def facts (credits : CreditEvidence) : Facts :=
+  ⟨some 2022, some .ordinaryDomesticIndividualFullYear, some ⟨74_575_000⟩, credits⟩
+
+private def run (rupiah : Nat) : Except Abstention Trace :=
+  explain (facts (.verified ⟨2022, rupiah⟩))
+
+-- DJP Konsultan Contoh 1 supplies all four expected figures independently.
+example : (run 2_148_000).toOption.map
+    (fun trace => (trace.schedule.totalRupiah, trace.balance)) =
+    some (5_186_250, .shortfall 3_038_250) := by decide +kernel
+
+example : (run 5_186_249).toOption.map Trace.balance = some (.shortfall 1) := by decide
+example : (run 5_186_250).toOption.map Trace.balance = some .exact := by decide
+example : (run 5_186_251).toOption.map Trace.balance = some (.excess 1) := by decide
+example : (run 0).toOption.map Trace.balance = some (.shortfall 5_186_250) := by decide
+
+example : explain (facts .missing) =
+    .error .missingCreditEvidence := rfl
+example : explain (facts .unverified) =
+    .error .unverifiedCreditEvidence := rfl
+example : explain (facts (.verified ⟨2021, 0⟩)) =
+    .error (.wrongCreditYear 2022 2021) := rfl
+example : explain
+    { facts (.verified ⟨2023, 0⟩) with taxYear := some 2023 } =
+    .error (.schedule .unsupportedTaxYear) := rfl
+example : explain
+    { facts (.verified ⟨2022, 0⟩) with scope := some .outsideModel } =
+    .error (.schedule .unsupportedScope) := rfl
+example : explain
+    { facts (.verified ⟨2022, 0⟩) with pkp := none } =
+    .error (.schedule .missingPKP) := rfl
+
+end HukumID.Tax.PPhAnnualBalance.Tests

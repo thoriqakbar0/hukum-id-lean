@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a historical 2022 annual PPh balance trace for ordinary full-year domestic individuals using supplied PKP and verified same-year eligible credits.
+
 - Replace the repo-local P-stack copy with a focused KUP version-evidence skill and a quantified Lean proof.
 
 - Add a pinned LawCodex Pasal discovery index with line pointers, duplicate visibility, and no-text offline checks.
