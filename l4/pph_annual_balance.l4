@@ -1,0 +1,83 @@
+IMPORT prelude
+IMPORT pph17
+
+-- National law, Indonesia. Ordinary full-year domestic individuals, 2022.
+-- Sources and edition history are pinned in docs/pph-annual-balance.md.
+
+DECLARE Scope IS ONE OF OrdinaryDomesticIndividualFullYear, OutsideModel
+
+DECLARE CreditEvidence IS ONE OF
+  MissingCredits
+  UnverifiedCredits
+  VerifiedCredits HAS creditYear IS A NUMBER, total IS A NUMBER
+
+DECLARE Facts HAS
+  taxYear IS A MAYBE NUMBER
+  scope IS A MAYBE Scope
+  suppliedPkp IS A MAYBE NUMBER
+  evidence IS A CreditEvidence
+
+DECLARE Reason IS ONE OF
+  MissingTaxYear
+  UnsupportedTaxYear
+  MissingScope
+  UnsupportedScope
+  MissingPkp
+  MissingCreditEvidence
+  UnverifiedCreditEvidence
+  WrongCreditYear HAS supplied IS A NUMBER
+
+DECLARE Balance IS ONE OF
+  Exact
+  Shortfall HAS amount IS A NUMBER
+  Excess HAS amount IS A NUMBER
+
+DECLARE Outcome IS ONE OF
+  Invalid
+  Unknown HAS reason IS A Reason
+  Determined HAS roundedRupiah IS A NUMBER, taxRupiah IS A NUMBER, balance IS A Balance
+
+-- Pasal 28(1) and 28A as enacted by UU 10/1994, Pasal I angka 31–32.
+-- Pasal 29 as enacted by UU 36/2008, Pasal I angka 22.
+GIVEN tax IS A NUMBER, credits IS A NUMBER
+GIVETH A Balance
+DECIDE classify IS
+  IF tax > credits THEN Shortfall (tax - credits)
+  ELSE
+    IF tax < credits THEN Excess (credits - tax)
+    ELSE Exact
+
+GIVEN pkp IS A NUMBER, credits IS A CreditEvidence
+GIVETH AN Outcome
+DECIDE withCredits IS
+  CONSIDER credits
+  WHEN MissingCredits THEN Unknown MissingCreditEvidence
+  WHEN UnverifiedCredits THEN Unknown UnverifiedCreditEvidence
+  WHEN VerifiedCredits year total THEN
+    IF year < 0 OR year > FLOOR year OR total < 0 OR total > FLOOR total
+    THEN Invalid
+    ELSE
+      IF NOT (year = 2022) THEN Unknown (WrongCreditYear year)
+      ELSE Determined rounded tax (classify tax total)
+        WHERE
+          rounded MEANS roundedPkp pkp
+          tax MEANS scheduledTax rounded
+
+GIVEN facts IS A Facts
+GIVETH AN Outcome
+DECIDE annualBalance IS
+  CONSIDER facts's taxYear
+  WHEN NOTHING THEN Unknown MissingTaxYear
+  WHEN JUST OF year THEN
+    IF year < 0 OR year > FLOOR year THEN Invalid
+    ELSE
+      IF NOT (year = 2022) THEN Unknown UnsupportedTaxYear
+      ELSE CONSIDER facts's scope
+        WHEN NOTHING THEN Unknown MissingScope
+        WHEN JUST OF OutsideModel THEN Unknown UnsupportedScope
+        WHEN JUST OF OrdinaryDomesticIndividualFullYear THEN
+          CONSIDER facts's suppliedPkp
+          WHEN NOTHING THEN Unknown MissingPkp
+          WHEN JUST OF pkp THEN
+            IF pkp < 0 OR pkp > FLOOR pkp THEN Invalid
+            ELSE withCredits pkp (facts's evidence)

@@ -1,0 +1,31 @@
+{
+  "cli": [
+    {"name": "DJP Konsultan Contoh 1", "args": ["2022", "74575000", "verified", "2022", "2148000"], "expected": "Determined OF 74575000, 5186250, (Shortfall OF 3038250)"},
+    {"name": "one rupiah short", "args": ["2022", "74575000", "verified", "2022", "5186249"], "expected": "Determined OF 74575000, 5186250, (Shortfall OF 1)"},
+    {"name": "exact positive", "args": ["2022", "74575000", "verified", "2022", "5186250"], "expected": "Determined OF 74575000, 5186250, Exact"},
+    {"name": "one rupiah excess", "args": ["2022", "74575000", "verified", "2022", "5186251"], "expected": "Determined OF 74575000, 5186250, (Excess OF 1)"},
+    {"name": "verified zero", "args": ["2022", "999", "verified", "2022", "0"], "expected": "Determined OF 0, 0, Exact"},
+    {"name": "first band ceiling", "args": ["2022", "60000999", "verified", "2022", "0"], "expected": "Determined OF 60000000, 3000000, (Shortfall OF 3000000)"},
+    {"name": "second band starts", "args": ["2022", "60001000", "verified", "2022", "0"], "expected": "Determined OF 60001000, 3000150, (Shortfall OF 3000150)"},
+    {"name": "third band starts", "args": ["2022", "250001000", "verified", "2022", "0"], "expected": "Determined OF 250001000, 31500250, (Shortfall OF 31500250)"},
+    {"name": "fourth band starts", "args": ["2022", "500001000", "verified", "2022", "0"], "expected": "Determined OF 500001000, 94000300, (Shortfall OF 94000300)"},
+    {"name": "fifth band starts", "args": ["2022", "5000001000", "verified", "2022", "0"], "expected": "Determined OF 5000001000, 1444000350, (Shortfall OF 1444000350)"},
+    {"name": "whole-rupiah precision above 2^53", "args": ["2022", "9007199254741999", "verified", "2022", "3152519433159351"], "expected": "Determined OF 9007199254741000, 3152519433159350, (Excess OF 1)"},
+    {"name": "missing credits", "args": ["2022", "0"], "expected": "Unknown OF MissingCreditEvidence"},
+    {"name": "unverified credits", "args": ["2022", "0", "unverified"], "expected": "Unknown OF UnverifiedCreditEvidence"},
+    {"name": "wrong credit year", "args": ["2022", "0", "verified", "2021", "0"], "expected": "Unknown OF (WrongCreditYear OF 2021)"},
+    {"name": "unsupported balance year precedes evidence", "args": ["2023", "0", "unverified"], "expected": "Unknown OF UnsupportedTaxYear"},
+    {"name": "negative PKP", "args": ["2022", "-1", "verified", "2022", "0"], "expected": "Invalid"},
+    {"name": "fractional PKP", "args": ["2022", "0.5", "verified", "2022", "0"], "expected": "Invalid"},
+    {"name": "negative credits", "args": ["2022", "0", "verified", "2022", "-1"], "expected": "Invalid"},
+    {"name": "fractional credits", "args": ["2022", "0", "verified", "2022", "0.5"], "expected": "Invalid"},
+    {"name": "fractional credit year", "args": ["2022", "0", "verified", "2022.5", "0"], "expected": "Invalid"},
+    {"name": "negative balance year", "args": ["-1", "0"], "expected": "Invalid"}
+  ],
+  "model": [
+    {"name": "missing tax year precedes scope", "year": null, "scope": null, "pkp": null, "expected": "MissingTaxYear"},
+    {"name": "missing scope precedes PKP", "year": 2022, "scope": null, "pkp": null, "expected": "MissingScope"},
+    {"name": "unsupported scope precedes PKP", "year": 2022, "scope": "OutsideModel", "pkp": null, "expected": "UnsupportedScope"},
+    {"name": "missing PKP precedes credits", "year": 2022, "scope": "OrdinaryDomesticIndividualFullYear", "pkp": null, "expected": "MissingPkp"}
+  ]
+}
