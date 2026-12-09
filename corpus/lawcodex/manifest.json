@@ -1,0 +1,72 @@
+{
+  "commit": "d79037f9415ecd5507ac89e99d44224f2de14915",
+  "archive_sha256": "45c09613390d832210c23cb562de7871c00ed5f60caa01ba92d1425f3ae25dc2",
+  "categories": {
+    "uud-1945": {
+      "instruments": 6,
+      "instruments_with_body_candidates": 6,
+      "distinct_document_labels": 189,
+      "body_heading_occurrences": 193,
+      "repeated_body_occurrences": 4,
+      "appendix_heading_occurrences": 0,
+      "official_source_links": 6,
+      "sha256": "3f5146779e7a5d760f63d9dbc6a8cfe13eb8db3e1f94edcd7fbb4f0eabb9a04a",
+      "decoded_sha256": "fca97317f51271f2b2a0fe6b3c506586a2ec153bc8558580d2f2c3485fdc6d09"
+    },
+    "uu": {
+      "instruments": 1922,
+      "instruments_with_body_candidates": 1910,
+      "distinct_document_labels": 46811,
+      "body_heading_occurrences": 50304,
+      "repeated_body_occurrences": 3493,
+      "appendix_heading_occurrences": 42971,
+      "official_source_links": 1922,
+      "sha256": "f656909a1b3a50f372faa4875ac2e7d2bce2a19c9169644b45975fce88febef4",
+      "decoded_sha256": "b287a71090a106378bbdbb8b29ba8a62d526203adbfda97adb7f9a1061df065d"
+    },
+    "uu-darurat": {
+      "instruments": 174,
+      "instruments_with_body_candidates": 174,
+      "distinct_document_labels": 1724,
+      "body_heading_occurrences": 1916,
+      "repeated_body_occurrences": 192,
+      "appendix_heading_occurrences": 361,
+      "official_source_links": 174,
+      "sha256": "41fcd7353ee2c98b9a3d6b99be0693954757d5ef9790781e8772984e9e67ecd3",
+      "decoded_sha256": "86504c8e2dbd6e81eb1ff9179bcae5661a7284f0686022ea5d7027b3dee3e0bb"
+    },
+    "perppu": {
+      "instruments": 164,
+      "instruments_with_body_candidates": 163,
+      "distinct_document_labels": 2122,
+      "body_heading_occurrences": 4077,
+      "repeated_body_occurrences": 1955,
+      "appendix_heading_occurrences": 1087,
+      "official_source_links": 164,
+      "sha256": "af45d5c44b6ff826e1293b30d2d19f8840d69260d52191f6f9550c156765d6e7",
+      "decoded_sha256": "6639dfe808b368a1ea7014803481944aef974f0272b7c76921d4e4f802764d16"
+    },
+    "pp": {
+      "instruments": 5004,
+      "instruments_with_body_candidates": 4980,
+      "distinct_document_labels": 88979,
+      "body_heading_occurrences": 91834,
+      "repeated_body_occurrences": 2855,
+      "appendix_heading_occurrences": 57076,
+      "official_source_links": 5004,
+      "sha256": "17577bb00b38073d8b36a122bed42c3b5c52cf9a4d016a91f99bd3bba2b894b7",
+      "decoded_sha256": "e8513e0513d2a97230f6558a134bf3ae20c784d3a333a350093ab9a9e9fa9900"
+    },
+    "perpres": {
+      "instruments": 2527,
+      "instruments_with_body_candidates": 2510,
+      "distinct_document_labels": 41175,
+      "body_heading_occurrences": 41778,
+      "repeated_body_occurrences": 603,
+      "appendix_heading_occurrences": 801,
+      "official_source_links": 2527,
+      "sha256": "1ab0edc9a7b62af63476b16704c01215fe07ff0b6199938b68ee723ef8459572",
+      "decoded_sha256": "6e255da6da707d08b478f8ca326d1ff572a6822df7ea611cb4e0d45249996eaf"
+    }
+  }
+}

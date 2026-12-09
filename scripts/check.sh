@@ -5,6 +5,9 @@ python3 scripts/gen_tax_index.py --check
 python3 scripts/check_corpus.py
 python3 scripts/national_index.py
 python3 scripts/catalog_inventory.py
+lawcodex_example="$(python3 scripts/lawcodex_index.py --find UU 7 2021 --pasal 43A)"
+grep -Fq '#L552' <<<"$lawcodex_example"
+grep -Fq '#L3042' <<<"$lawcodex_example"
 lake build
 lake exe lawlint
 trace="$(lake exe pph17 2022 60001000)"
