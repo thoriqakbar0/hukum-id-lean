@@ -25,6 +25,40 @@ LLM reading pass, 2 were mechanical, and 0 were proved in Lean. A linker is
 genuinely useful, and an executable calculator is genuinely useful, but calling
 one the other hides where translation bugs and open legal judgments live.
 
+## Vision
+
+Mathematics did not become machine-checkable because Lean's kernel existed on
+its own; it became machine-checkable because contributors built and reviewed
+`mathlib` on top of it piece by piece. The long-term vision for Hukum Indonesia
+Lean is an open, auditable counterpart for Indonesian law, growing from the
+ground up in three layers:
+
+1. **A versioned, source-anchored map of Indonesian law (Levels 0–1).** Dated
+   inventories with frozen denominators that track national legislation
+   (UUD 1945, UU/Perppu, PP, Perpres, and Article 8 ministerial and agency
+   instruments), regional law separately by province and kabupaten/kota (with
+   no national default when local source data is missing), and binding
+   Constitutional Court (MK) and Supreme Court (MA) decisions as separately
+   versioned overlays. Every entry ties back to official promulgated sources
+   (JDIH BPK, Ditjen PP, Kemenkeu/DJP, MK/MA, and local JDIH) with retrieval
+   dates and checksums.
+2. **A shared library of executable, lawyer-reviewable rules (Levels 2–3).**
+   Built one bounded rule family at a time, starting where law is genuinely
+   mathematical and deterministic: national taxes (PPh schedules and balances,
+   KUP filing deadlines and calendar arithmetic, PPN/PPnBM, withholding and final
+   regimes), regional HKPD taxes, and statutory deadlines. Later domains (civil,
+   commercial, labor, administrative, and procedural law) connect through
+   cross-references rather than copy-pasted rules, and disputed readings live
+   side by side as distinct models rather than silent guesses.
+3. **Traceable, contestable outputs for humans and AI (Level 4 boundary).** As
+   software and AI agents increasingly touch compliance, accounting, and legal
+   workflows, opaque answers are a liability. Every executable result here
+   should put the governing source edition, exact clauses, supplied facts, and
+   explicit assumptions on the table, and abstain openly when facts are missing,
+   versions overlap, or a legal standard requires human judgment, so a taxpayer,
+   lawyer, or court can inspect and challenge every step. Independent legal
+   review stays tracked separately from build status.
+
 This repository is built around four convictions drawn from that split:
 
 1. **Pin sources, not just scrapes.** Editorial consolidations and
@@ -59,39 +93,7 @@ This repository is built around four convictions drawn from that split:
 | **L3 — Executable model** | Deterministic evaluation, boundary cases, and formal proofs | Three runnable historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
 | **L4 — Judgment & weight** | Disputed facts, open legal terms, and institutional authority | Explicit `Unknown` / `Abstention` outputs and clause traces so callers see every assumption | Legal authority, fact-finding, or independent legal review (**0** entries reviewed) |
 
-## Vision
 
-Mathematics did not become machine-checkable because Lean's kernel existed on
-its own; it became machine-checkable because contributors built and reviewed
-`mathlib` on top of it piece by piece. The long-term vision for Hukum Indonesia
-Lean is an open, auditable counterpart for Indonesian law, growing from the
-ground up in three layers:
-
-1. **A versioned, source-anchored map of Indonesian law (Levels 0–1).** Dated
-   inventories with frozen denominators that track national legislation
-   (UUD 1945, UU/Perppu, PP, Perpres, and Article 8 ministerial and agency
-   instruments), regional law separately by province and kabupaten/kota (with
-   no national default when local source data is missing), and binding
-   Constitutional Court (MK) and Supreme Court (MA) decisions as separately
-   versioned overlays. Every entry ties back to official promulgated sources
-   (JDIH BPK, Ditjen PP, Kemenkeu/DJP, MK/MA, and local JDIH) with retrieval
-   dates and checksums.
-2. **A shared library of executable, lawyer-reviewable rules (Levels 2–3).**
-   Built one bounded rule family at a time, starting where law is genuinely
-   mathematical and deterministic: national taxes (PPh schedules and balances,
-   KUP filing deadlines and calendar arithmetic, PPN/PPnBM, withholding and final
-   regimes), regional HKPD taxes, and statutory deadlines. Later domains (civil,
-   commercial, labor, administrative, and procedural law) connect through
-   cross-references rather than copy-pasted rules, and disputed readings live
-   side by side as distinct models rather than silent guesses.
-3. **Traceable, contestable outputs for humans and AI (Level 4 boundary).** As
-   software and AI agents increasingly touch compliance, accounting, and legal
-   workflows, opaque answers are a liability. Every executable result here
-   should put the governing source edition, exact clauses, supplied facts, and
-   explicit assumptions on the table, and abstain openly when facts are missing,
-   versions overlap, or a legal standard requires human judgment, so a taxpayer,
-   lawyer, or court can inspect and challenge every step. Independent legal
-   review stays tracked separately from build status.
 
 The [coverage plan](docs/coverage.md) and
 [model boundaries](docs/model-boundaries.md) lay out the concrete sequence for
