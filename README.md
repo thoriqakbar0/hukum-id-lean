@@ -25,7 +25,7 @@ The PPh trace shows the bracket math; the KUP trace shows the filing period and 
 
 ## National instrument inventory
 
-The [national inventory](docs/national-inventory.md) lists **9,834 distinct official catalog links** across UU, Perppu, PP, and Perpres. A separate pinned discovery index points to 6,978 as-enacted instrument entries and their section files. These sources overlap; do not add the counts. Neither is a current-law consolidation or a count of executable Lean rules.
+The [national inventory](docs/national-inventory.md) lists **9,834 distinct official catalog links** across UU, Perppu, PP, and Perpres. A separate pinned discovery index points to 6,978 as-enacted instrument entries and their section files. These sources overlap; do not add the counts. Neither is a current-law consolidation or a count of executable Lean rules. The [LawCodex index](docs/lawcodex-index.md) adds offline Pasal lookup across 9,797 as-enacted documents, with repeated headings and explanatory material kept separate.
 
 ```sh
 python3 scripts/national_index.py --find UU 7 2021

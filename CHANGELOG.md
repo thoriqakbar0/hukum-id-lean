@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a pinned LawCodex Pasal discovery index with line pointers, duplicate visibility, and no-text offline checks.
+
 - Add a bounded KUP Pasal 43A source timeline that retains the HPP text and records the MK ruling separately.
 
 - Trace the historical KUP Pasal 3 annual filing periods, including the statutory extension cap and explicit unknown notice status.
