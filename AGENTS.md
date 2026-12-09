@@ -7,3 +7,7 @@ Start with [README.md](README.md), [the coverage plan](docs/coverage.md), and th
 - Start with the data shape. Use explicit types for jurisdiction, dates, tax bases, unknown inputs, and missing or overlapping versions. Keep the checked core deterministic and small. Do not weaken a check, add a proof shortcut, or silently treat an unindexed reference as a drafting error.
 - Verify through the normal entry point. Run `lake build` and `python3 scripts/check_corpus.py` for model or corpus changes, plus `lake exe lawlint` for reference changes. For new observable behavior, add a regression through the public model or CLI, with a negative or boundary case. Proof obligations belong alongside the model, not in place of an end-to-end check.
 - Before a GitHub write, verify the intended repo, owner and branch. Keep conventional commits focused and draft PRs clear about scope, evidence, and limitations. Do not merge, deploy, force-push, change access, or release without explicit authorization. No automatic review panels or model routing changes.
+
+## CI budget and landing
+
+- Run `bash scripts/check.sh` locally before landing. Keep GitHub Actions manual-only; do not trigger a hosted run without a separate request. If the checks pass and the PR is safe to merge, the owner has authorized merging this repository’s work to `main`. Verify the exact head and destination; never bypass server protections.

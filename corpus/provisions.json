@@ -43,5 +43,23 @@
     "declaration": "knownVersions",
     "coverage": "partial",
     "limits": "Only 2022 tested by the year-aware interface. Not an assertion about statutory expiry."
+  },
+  {
+    "id": "ID:UU:1983:6:3:3:b-c",
+    "url": "https://www.pajak.go.id/sites/default/files/2021-11/SDSN%20UU%20KUP%20stdtd%20UU%20HPP.pdf#page=6",
+    "pinpoint": "UU KUP Pasal 3 ayat (3) huruf b–c",
+    "module": "HukumID/Tax/KUP3.lean",
+    "declaration": "baselineMonths",
+    "coverage": "scoped",
+    "limits": "Historical baseline in months; no calendar dates, holidays, filing exemptions, or current applicability."
+  },
+  {
+    "id": "ID:UU:1983:6:3:4",
+    "url": "https://www.pajak.go.id/index.php/undang-undang-nomor-28-tahun-2007",
+    "pinpoint": "UU KUP Pasal 3 ayat (4), notification cap",
+    "module": "HukumID/Tax/KUP3.lean",
+    "declaration": "limitMonths",
+    "coverage": "partial",
+    "limits": "External verification of extension notice and prerequisites is assumed; no procedure or filing advice."
   }
 ]

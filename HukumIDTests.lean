@@ -39,3 +39,24 @@ example : classify originalSnapshot pilotScope { realReference with target := "u
 open HukumID.Legislation.ReferenceLint in
 example : classify (uu12Art7Para1 :: originalSnapshot) pilotScope realReference =
     .duplicateTarget := by decide
+
+open HukumID.Tax.HPPIndex in
+example : kup.map Amendment.number = List.range' 1 19 := by decide
+
+open HukumID.Tax.HPPIndex in
+example : pph.map Amendment.number = List.range' 1 11 := by decide
+
+open HukumID.Tax.HPPIndex in
+example : kup.any (fun x => x.number == 17 && x.targets == ["Pasal 44C", "Pasal 44D"]) = true := by decide
+
+open HukumID.Tax.KUP3 in
+example : limitMonths .individual .none = 3 := rfl
+
+open HukumID.Tax.KUP3 in
+example : limitMonths .entity .none = 4 := rfl
+
+open HukumID.Tax.KUP3 in
+example : limitMonths .individual (.verifiedNotice 2 (by decide)) = 5 := rfl
+
+open HukumID.Tax.KUP3 in
+example : ¬ (3 : Nat) ≤ 2 := by decide
