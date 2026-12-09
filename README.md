@@ -2,7 +2,7 @@
 
 An article-by-article Lean 4 formalization of Indonesian law, starting with legislation and tax. The goal is a versioned, auditable corpus, not an unreviewed translation or a tax calculator.
 
-**Coverage: 30 HPP amendment instructions indexed, 7 provision groups modeled (all partial or scoped), no independent legal review recorded.** Nothing here is represented as a complete statute, authoritative interpretation, or filing recommendation. Lean checks what follows from the model; it does not check whether the interpretation, source consolidation, or taxpayer facts are legally correct.
+**Lean model coverage: 30 HPP amendment instructions indexed, 7 provision groups modeled (all partial or scoped), no independent legal review recorded.** Nothing here is represented as a complete statute, authoritative interpretation, or filing recommendation. Lean checks what follows from the model; it does not check whether the interpretation, source consolidation, or taxpayer facts are legally correct.
 
 | Initial slice | What is machine-checked | What is not covered |
 |---|---|---|
@@ -11,6 +11,14 @@ An article-by-article Lean 4 formalization of Indonesian law, starting with legi
 | [UU 7/2021, commencement](https://stats.pajak.go.id/id/siaran-pers/presiden-ri-sahkan-uu-harmonisasi-peraturan-perpajakan) | The year-aware example recognizes tax year 2022; unsupported years do not return a result | Later-year consolidation or determination that the schedule ceased in 2023 |
 
 `hppTax ⟨250_000_000⟩` means “run this historical rate schedule on Rp250 million of **already determined taxable income**.” It does not mean Rp250 million of salary, revenue, or cash due. `forYear 2023 ... = none` means “not in this catalog,” not “no tax” or “the law expired.”
+
+## National instrument inventory
+
+The [national inventory](docs/national-inventory.md) lists **9,834 distinct official catalog links** across UU, Perppu, PP, and Perpres. A separate pinned discovery index points to 6,978 as-enacted instrument entries and their section files. These sources overlap; do not add the counts. Neither is a current-law consolidation or a count of executable Lean rules.
+
+```sh
+python3 scripts/national_index.py --find UU 7 2021
+```
 
 ## Tax corpus pilot
 
