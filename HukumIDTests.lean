@@ -60,3 +60,21 @@ example : limitMonths .individual (.verifiedNotice 2 (by decide)) = 5 := rfl
 
 open HukumID.Tax.KUP3 in
 example : ¬ (3 : Nat) ≤ 2 := by decide
+
+-- Source-derived independent controls for trace output (UU HPP PDF pp. 56–57).
+-- 60 million at 5%; the next full thousand contributes 150, not 50 or 0.
+private def traceAmounts (n : Nat) : Option (Nat × Nat × List Nat) :=
+  (explain (some 2022) (some .ordinaryDomesticIndividualFullYear) (some ⟨n⟩)).toOption.map
+    (fun t => (t.roundedPKPRupiah, t.totalRupiah, t.tranches.map Line.amountRupiah))
+
+example : traceAmounts 60_000_999 = some (60_000_000, 3_000_000, [3_000_000, 0, 0, 0, 0]) := by decide
+example : traceAmounts 60_001_000 = some (60_001_000, 3_000_150, [3_000_000, 150, 0, 0, 0]) := by decide
+example : traceAmounts 5_000_001_000 =
+    some (5_000_001_000, 1_444_000_350, [3_000_000, 28_500_000, 62_500_000, 1_350_000_000, 350]) := by decide
+example : (explain (some 2022) (some .ordinaryDomesticIndividualFullYear) none).toOption = none := rfl
+example : explain (some 2022) (some .ordinaryDomesticIndividualFullYear) none = .error .missingPKP := rfl
+example : explain (some 2023) (some .ordinaryDomesticIndividualFullYear) (some ⟨0⟩) =
+    .error .unsupportedTaxYear := rfl
+example : explain (some 2022) (some .outsideModel) (some ⟨0⟩) = .error .unsupportedScope := rfl
+example : explain (some 2022) none (some ⟨0⟩) = .error .missingScope := rfl
+example : explain none none none = .error .missingTaxYear := rfl

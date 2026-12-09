@@ -17,8 +17,6 @@ This project adapts [Michael Bommarito’s five-level framework](https://michael
 - **Do not guess.** Distinguish at least `unsupportedScope`, `missingFact`, and `unresolvedInterpretation`. An unknown result never silently becomes zero, false, or legally inapplicable. A known result should expose the governing source, rule, period, relevant facts, and any explicit assumptions. Do not hide a judgment in a Boolean without explaining who supplied it.
 - **Report review separately.** Track sourced, indexed, typed, executable, and independently legally reviewed coverage against an explicit denominator for that slice. Label machine-checked interpretations without independent review as drafts. Do not count index entries as executable rules or extrapolate a whole-country percentage.
 
-## First end-to-end target
+## Executable batches
 
-Upgrade the existing historical HPP PPh Pasal 17 schedule on already-determined PKP: attach clause-level evidence, cover every rate/rounding boundary with independently derived fixtures, and return a source trace or an explicit reason the model cannot answer. Keep salary-to-PKP, credits, and filing amount outside that slice. Leave current applicability unclaimed until version reconciliation is verified.
-
-The existing HPP amendment index and reference linter remain structural work; the PPh and KUP pilots already execute scoped rules but do not yet meet this full release checklist. Keep routine verification local with `bash scripts/check.sh`; GitHub Actions remains manual-only.
+See the [batch ledger](lean-batches.md) for the historical PPh Pasal 17 implementation and the remaining work. The amendment index and reference linter are structural work. Executable models remain separate from independent legal review. Keep routine verification local with `bash scripts/check.sh`; GitHub Actions remains manual-only.
