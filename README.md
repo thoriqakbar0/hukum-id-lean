@@ -1,7 +1,6 @@
 # Hukum ID Lean
 
-Lean 4 models of selected Indonesian tax rules and legislative structure.
-Each model is tied to the provisions it encodes.
+Find Indonesian laws and run a few historical rules in Lean 4.
 
 ## Tax rules
 
