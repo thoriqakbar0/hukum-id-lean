@@ -6,10 +6,6 @@ Lean 4 models. Each runnable rule is anchored to official promulgated sources,
 checked on boundary cases, and designed to return an explicit `Unknown` rather
 than guess when facts, scope, or legal readings are missing.
 
-It is not a tax calculator, a current-law consolidation, or a claim to have
-formalized the Indonesian statute book. Every modeled slice in this repository
-is deliberately narrow, and no entry has recorded independent legal review yet.
-
 ## How I view compiling law
 
 When people hear "compile the law in Lean," they usually picture software that
