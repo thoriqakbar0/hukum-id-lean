@@ -9,6 +9,8 @@ Use Lean because the risk is a silent fallback in a function already written in 
 
 **Property:** a successful selection at or after the recorded ruling minute, inside the fixture and with a valid WIB timestamp, requires exactly one matching record with the court source and the court-conditioned edition. Missing, overlapping, or mismatched evidence must not get an unconditioned result. Returning the old text could hide a material court condition.
 
+On 29 October 2021 the HPP promulgation date is known only to the day. For any inventory and valid minute that day, `select_indeterminate_on_promulgation_day` requires `.indeterminateCommencementTime`. To exercise this proof in a scratch copy, make the lower day bound strict and rebuild. The proof must fail at midnight.
+
 - Implementation and proof: [KUP43AHistory.lean](../../../HukumID/Tax/KUP43AHistory.lean), declarations `select`, `select_requires_court_source`, and `asOf`. `select` delegates uniqueness to `resolveAt` in [Source.lean](../../../HukumID/Source.lean).
 - Evidence and bounds: [batch 3](../../../docs/lean-batches.md). Compare the original source to the court's operative order. The minute key orders a deliberately bounded snapshot; it does not decide when the law binds a real case.
 - Checks: [HukumIDTests.lean](../../../test/HukumIDTests.lean), `KUP43AHistoryTests`. Run `lake build HukumIDTests` for a fast proof check and `bash scripts/check.sh` before landing. No hosted CI.
@@ -21,7 +23,7 @@ If the proof fails on an intended change, check whether the resolver contract or
 
 ## Coverage sync
 
-Baseline resolver commit: `482620760358979a3912f1b1660db839032c5db1`. The first proof was added alongside this skill; reviewed contents are recorded below as Git blob IDs so the co-landed source is identifiable without a self-referential commit hash. When the covered source changes, rerun both checks and the relevant mutation before moving the sync record.
+Baseline resolver commit: `482620760358979a3912f1b1660db839032c5db1`. The model and test blob IDs below identify the verified source for the predecessor, HPP commencement day, and court overlay. Rerun the local suite and both scratch mutations when the covered source changes.
 
-Model blob: `dfcddbed9a16b4ce690c830cafd1faa9fed14f51`
-Test blob: `2708e8c163e29799df70234a873aa6150d970456`
+Model blob: `3c953fd071aa03d92d2e00af38f9cc194022d356`
+Test blob: `3306513426b636e8bef33fee99e654f0f363b614`

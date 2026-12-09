@@ -100,8 +100,52 @@ end KUPTraceTests
 namespace KUP43AHistoryTests
 open HukumID HukumID.Tax.KUP43AHistory
 
-example : select versions ⟨2021, 10, 29, 23, 59⟩ = .error .outsideSnapshot := rfl
-example : select versions firstCatalogMinute = .ok .hppSource := rfl
+example : select versions ⟨2021, 10, 27, 23, 59⟩ = .error .outsideSnapshot := rfl
+example : select versions firstCatalogMinute = .ok .predecessorSource := rfl
+example : select versions ⟨2021, 10, 28, 23, 59⟩ = .ok .predecessorSource := rfl
+example : select versions ⟨2021, 10, 29, 0, 0⟩ = .error .indeterminateCommencementTime := rfl
+example : select versions ⟨2021, 10, 29, 12, 0⟩ = .error .indeterminateCommencementTime := rfl
+example : select versions ⟨2021, 10, 29, 23, 59⟩ = .error .indeterminateCommencementTime := rfl
+example : select versions firstHppMinute = .ok .hppSource := rfl
+example : (asOf firstCatalogMinute).map (·.base) = .ok predecessorText := rfl
+example : (asOf ⟨2021, 10, 28, 23, 59⟩).map (·.dating) =
+    .ok predecessorCommencement := rfl
+example : (asOf ⟨2021, 10, 29, 0, 0⟩).map (·.base) =
+    .error .indeterminateCommencementTime := rfl
+example : (asOf ⟨2021, 10, 29, 12, 0⟩).map (·.base) =
+    .error .indeterminateCommencementTime := rfl
+example : (asOf ⟨2021, 10, 29, 23, 59⟩).map (·.base) =
+    .error .indeterminateCommencementTime := rfl
+example : (asOf firstHppMinute).map (·.base) = .ok enactedText := rfl
+example : (asOf ⟨2021, 10, 27, 23, 59⟩).map (·.base) = .error .outsideSnapshot := rfl
+example : (asOf ⟨2021, 10, 29, 24, 0⟩).map (·.base) = .error .invalidStamp := rfl
+example : (asOf ⟨2021, 2, 29, 12, 0⟩).map (·.base) = .error .invalidStamp := rfl
+example : (asOf ⟨2021, 10, 0, 12, 0⟩).map (·.base) = .error .invalidStamp := rfl
+
+private def predecessorRecord : Version Edition :=
+  ⟨predecessorText, ⟨firstCatalogMinute.key, some endCatalogMinute.key⟩, .predecessorSource⟩
+private def hppRecord : Version Edition :=
+  ⟨enactedText, ⟨firstCatalogMinute.key, some endCatalogMinute.key⟩, .hppSource⟩
+
+example : select [] firstCatalogMinute = .error .missingEvidence := rfl
+example : select [] firstHppMinute = .error .missingEvidence := rfl
+example : select [predecessorRecord, hppRecord] firstCatalogMinute =
+    .error .overlappingEvidence := rfl
+example : select [hppRecord, predecessorRecord] firstCatalogMinute =
+    .error .overlappingEvidence := rfl
+example : select [predecessorRecord, hppRecord] firstHppMinute =
+    .error .overlappingEvidence := rfl
+example : select [hppRecord, predecessorRecord] firstHppMinute =
+    .error .overlappingEvidence := rfl
+example : select [hppRecord] firstCatalogMinute = .error .inconsistentEdition := rfl
+example : select [predecessorRecord] firstHppMinute = .error .inconsistentEdition := rfl
+example : select [⟨enactedText, predecessorRecord.window, .predecessorSource⟩]
+    firstCatalogMinute = .error .inconsistentEdition := rfl
+example : select [⟨predecessorText, hppRecord.window, .hppSource⟩]
+    firstHppMinute = .error .inconsistentEdition := rfl
+example : select [] ⟨2021, 10, 29, 12, 0⟩ = .error .indeterminateCommencementTime := rfl
+example : select [predecessorRecord, hppRecord] ⟨2021, 10, 29, 12, 0⟩ =
+    .error .indeterminateCommencementTime := rfl
 example : select versions ⟨2024, 2, 13, 14, 53⟩ = .ok .hppSource := rfl
 example : select versions courtMinute = .ok .hppWithRecordedRuling := rfl
 example : select versions ⟨2024, 2, 13, 23, 59⟩ = .ok .hppWithRecordedRuling := rfl
