@@ -1,6 +1,6 @@
 # Agent instructions
 
-Start with [README.md](README.md), [the coverage plan](docs/coverage.md), and the [local P-stack playbook](.agents/skills/hukum-pstack/SKILL.md). These instructions are adapted from [Thoriq’s AGENTS.md](https://github.com/thoriqakbar0/skills/blob/4b730c531f49b9b1dcfcb7ca48ba154ee1efee6e/AGENTS.md) for this repository.
+Start with [README.md](README.md), [the coverage plan](docs/coverage.md), the [compilation guidelines](docs/compiling-law.md), and the [local P-stack playbook](.agents/skills/hukum-pstack/SKILL.md). These instructions are adapted from [Thoriq’s AGENTS.md](https://github.com/thoriqakbar0/skills/blob/4b730c531f49b9b1dcfcb7ca48ba154ee1efee6e/AGENTS.md) for this repository.
 
 - For nontrivial work, sharpen the brief: the real goal, what done looks like, what would make it excellent, and what to leave out. Then take the smallest verifiable step. Read the normal entry point before editing. Remove needless complexity rather than adding configuration.
 - Before modeling a provision, locate the official text by instrument, article, paragraph or letter, edition, jurisdiction, and effective date. Keep source transcription, versioning, legal interpretation, and mathematical proof separate. Record ambiguity or a coverage gap rather than guessing. Do not count an indexed citation as a modeled or legally reviewed rule.
