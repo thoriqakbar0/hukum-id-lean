@@ -1,0 +1,36 @@
+{
+  "commit": "0133da6dc4bbc15a008692f740f9e5bd5d4b6fd4",
+  "archive_sha256": "c8da5cb90c14f939b62ac35bda84e204b7bf7e43de63076b921351276365d33e",
+  "categories": {
+    "UU": {
+      "sha256": "81bf344953a29335aeccd42bd8fe28aee79c0a09c9ae8fc6ca099072399494fd",
+      "instruments": 1288,
+      "article_files": 32579
+    },
+    "PERPPU": {
+      "sha256": "d94349faba926c0bdf96f93a569ec33ea2a5f74b0bafc9801c7a4ec87ad84dc0",
+      "instruments": 108,
+      "article_files": 1062
+    },
+    "PP": {
+      "sha256": "51cf9de3c0631479cb75a786ee09e2605feafdc2ff76d203c0074086b4058fc8",
+      "instruments": 3464,
+      "article_files": 59158
+    },
+    "PERPRES": {
+      "sha256": "208dcb75f7fbe2c9114e41c7b59aa7e498591d038d41dcb32261b9fa690cb3b0",
+      "instruments": 2033,
+      "article_files": 31411
+    },
+    "UU-DARURAT": {
+      "sha256": "70790da0895e37e8de9ac6dc71e64619fd3fafa26b66bb1a68d05238f348e6d7",
+      "instruments": 84,
+      "article_files": 793
+    },
+    "UUD": {
+      "sha256": "355c7e483bd5c0ea6ec060b0620010fc3bab4dc6649d71e9b9d9ab1b73991f74",
+      "instruments": 1,
+      "article_files": 72
+    }
+  }
+}
