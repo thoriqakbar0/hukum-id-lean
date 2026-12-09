@@ -99,6 +99,27 @@ def select (records : List (Version Edition)) (d : Stamp) : Except Unknown Editi
       if v.value != expected || v.source != (if expected = .hppSource then enactedText else courtOrder)
         then .error .inconsistentEdition else .ok v.value
 
+/-- A successful in-scope selection cannot fall back to the unconditioned source
+at or after the recorded court minute, even with a modified input inventory. -/
+theorem select_requires_court_source (records : List (Version Edition)) (d : Stamp)
+    (valid : d.valid = true) (start : firstCatalogMinute.key ≤ d.key)
+    (stop : d.key < endCatalogMinute.key) (after : courtMinute.key ≤ d.key)
+    {outcome : Edition} (success : select records d = .ok outcome) :
+    ∃ v, resolveAt records d.key = .one v ∧
+      v.source = courtOrder ∧ v.value = .hppWithRecordedRuling := by
+  have notBefore := Nat.not_lt.mpr after
+  have notBeforeStart := Nat.not_lt.mpr start
+  have notAfterEnd := Nat.not_le_of_lt stop
+  cases h : resolveAt records d.key with
+  | noMatch | ambiguous =>
+    simp [select, valid, notBeforeStart, notAfterEnd, h] at success
+  | one v =>
+    by_cases sourceOK : v.source = courtOrder <;>
+      by_cases editionOK : v.value = .hppWithRecordedRuling
+    · exact ⟨v, rfl, sourceOK, editionOK⟩
+    all_goals
+      simp [select, valid, notBeforeStart, notAfterEnd, notBefore, h, sourceOK, editionOK] at success
+
 def asOf (d : Stamp) : Except Unknown Evidence :=
   (select versions d).map evidence
 
