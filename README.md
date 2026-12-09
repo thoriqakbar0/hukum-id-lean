@@ -18,9 +18,10 @@ The [batch ledger](docs/lean-batches.md) tracks what can run, what remains out o
 
 ```sh
 lake exe pph17 2022 60001000
+lake exe kup3 entity verified 2
 ```
 
-It prints the rounded PKP, taxable amount and contribution per bracket, total under the specified schedule, and the exact source pages. Missing facts and unmodeled years are separate outcomes.
+The PPh trace shows the bracket math; the KUP trace shows the filing period and any independently verified extension, not a calendar due date. Both cite the exact clauses and report missing inputs.
 
 ## National instrument inventory
 

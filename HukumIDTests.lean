@@ -78,3 +78,21 @@ example : explain (some 2023) (some .ordinaryDomesticIndividualFullYear) (some �
 example : explain (some 2022) (some .outsideModel) (some ⟨0⟩) = .error .unsupportedScope := rfl
 example : explain (some 2022) none (some ⟨0⟩) = .error .missingScope := rfl
 example : explain none none none = .error .missingTaxYear := rfl
+
+-- Source-derived cases: KUP Pasal 3(3)(b–c) and (4).
+namespace KUPTraceTests
+open HukumID.Tax.KUP3
+
+private def result (k : Taxpayer) (f : NoticeFacts) : Option (Nat × Nat × Nat) :=
+  (explain (some k) (some f)).toOption.map (fun t => (t.baseline, t.extensionMonths, t.limit))
+
+example : result .individual .notClaimed = some (3, 0, 3) := by decide
+example : result .entity .notClaimed = some (4, 0, 4) := by decide
+example : result .individual (.externallyVerified 1) = some (3, 1, 4) := by decide
+example : result .individual (.externallyVerified 2) = some (3, 2, 5) := by decide
+example : result .entity (.externallyVerified 2) = some (4, 2, 6) := by decide
+example : explain (some .entity) (some (.externallyVerified 3)) = .error .exceedsStatutoryCap := rfl
+example : explain (some .entity) (some .claimedUnverified) = .error .unverifiedNotice := rfl
+example : explain (some .entity) none = .error .missingNoticeFacts := rfl
+example : explain none (some .notClaimed) = .error .missingTaxpayer := rfl
+end KUPTraceTests

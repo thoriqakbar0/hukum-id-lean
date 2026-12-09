@@ -10,8 +10,15 @@ One bounded rule family per batch. Use the [compilation checklist](compiling-law
 - **Try it:** `lake exe pph17 2022 60001000` prints 5% on Rp60,000,000 and 15% on Rp1,000, giving Rp3,000,150 under this model. `lake exe pph17 2022` and `lake exe pph17 2023 0` return different unknowns, not zero.
 - **Review:** no independent legal review; not a current-law or filing calculator. No unresolved legal interpretations are evaluated by this narrow endpoint.
 
+## Batch 2: historical KUP annual SPT filing period
+
+- **Executable scope:** elapsed months after year-end for individual or entity annual income-tax returns. The model uses three or four months respectively, plus up to two months only when the user supplies an externally verified notice. No notice claimed, missing notice facts, and a claimed but unverified notice are distinct inputs.
+- **Provenance:** [UU 28/2007, Pasal I angka 4](https://www.peraturan.go.id/files/uu28-2007.pdf#page=11), the new KUP Pasal 3(3)(b–c) and (4); PDF SHA-256 `2cca78d98d67a5449819ee4720de3eb1148530f0ef0717062aa88b5aed3a732f`. Paragraph (5)'s supporting requirements and implementing rules are not evaluated.
+- **Evidence:** Lean proves the resulting period lies between the baseline and baseline plus two. Cases cover both classes, one and two months, rejection above the cap, and missing or unverified notice. The CLI emits source locations and a period, not a calendar date.
+- **Try it:** `lake exe kup3 entity verified 2` traces 4 + 2 = 6 months. `lake exe kup3 entity unverified` abstains rather than assuming no extension.
+- **Review:** no independent legal review or current applicability determination. Excludes holidays, relief, deciding whether a return is owed, and deciding whether a notice qualifies.
+
 ## Next batches
 
-1. KUP Pasal 3: turn the existing months-only annual SPT baseline and extension cap into a trace; keep calendar calculation and implementing-rule relief out until sourced.
-2. Point-in-time versions: distinguish original HPP, any dated official consolidation, and later operative amendments or court holdings, starting with a narrow KUP fixture. Prove the version resolver refuses a missing or overlapping source instead of guessing.
-3. Expand to other deterministic tax and deadline rules before broad judgment-dependent areas. Keep source, indexed, typed, executable, and legal-review coverage separate.
+1. Point-in-time versions: distinguish original HPP, any dated official consolidation, and later operative amendments or court holdings, starting with a narrow KUP fixture. Check that the resolver refuses missing or overlapping sources.
+2. Expand to other deterministic tax and deadline rules before broad judgment-dependent areas. Keep source, indexed, typed, executable, and legal-review coverage separate.

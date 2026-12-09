@@ -22,3 +22,17 @@ assert_unknown() {
 }
 assert_unknown 'Unknown: missing already-determined taxable income (PKP).' 2022
 assert_unknown 'Unknown: tax year not covered by this model (only 2022).' 2023 0
+
+kup_trace="$(lake exe kup3 entity verified 2)"
+grep -Fxq 'Modeled limit: 6 months after tax year end' <<<"$kup_trace"
+grep -Fq 'ayat (3) huruf c' <<<"$kup_trace"
+grep -Fq '#page=11' <<<"$kup_trace"
+kup_unknown() {
+  local expected="$1" output status=0
+  shift
+  output="$(lake exe kup3 "$@" 2>&1)" || status=$?
+  [[ "$status" = 1 ]]
+  grep -Fxq "$expected" <<<"$output"
+}
+kup_unknown 'Unknown: extension notice has not been independently verified.' entity unverified
+kup_unknown 'Unknown: claimed extension exceeds the two-month statutory cap.' entity verified 3
