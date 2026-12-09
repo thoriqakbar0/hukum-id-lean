@@ -35,4 +35,56 @@ theorem extension_bounded (kind : Taxpayer) (extension : Extension) :
   | none => simp [limitMonths]
   | verifiedNotice n h => exact ⟨Nat.le_add_right _ _, Nat.add_le_add_left h _⟩
 
+
+def originalSource (provision : String) : Citation :=
+  ⟨"UU 28/2007, Pasal I angka 4", provision,
+    "https://www.peraturan.go.id/files/uu28-2007.pdf#page=11"⟩
+
+inductive NoticeFacts where
+  | notClaimed
+  | claimedUnverified
+  | externallyVerified (months : Nat)
+  deriving Repr
+
+inductive Unknown where
+  | missingTaxpayer
+  | missingNoticeFacts
+  | unverifiedNotice
+  | exceedsStatutoryCap
+  deriving DecidableEq, Repr
+
+structure Trace where
+  taxpayer : Taxpayer
+  baseline : Nat
+  extensionMonths : Nat
+  limit : Nat
+  baselineSource : Citation
+  noticeSource : Citation
+  deriving Repr
+
+def trace (t : Taxpayer) (e : Extension) : Trace :=
+  let b := match t with
+    | .individual => originalSource "KUP Pasal 3 ayat (3) huruf b"
+    | .entity => originalSource "KUP Pasal 3 ayat (3) huruf c"
+  let n := match e with
+    | .none => 0
+    | .verifiedNotice n _ => n
+  ⟨t, baselineMonths t, n, limitMonths t e, b, originalSource "KUP Pasal 3 ayat (4)"⟩
+
+/-- A historical statutory baseline in months after tax year end.
+The caller determines taxpayer class and whether a claimed notice qualifies. -/
+def explain (taxpayer : Option Taxpayer) (notice : Option NoticeFacts) : Except Unknown Trace := do
+  let some t := taxpayer | throw .missingTaxpayer
+  let some facts := notice | throw .missingNoticeFacts
+  match facts with
+  | .notClaimed => return trace t .none
+  | .claimedUnverified => throw .unverifiedNotice
+  | .externallyVerified n =>
+    if h : n ≤ 2 then return trace t (.verifiedNotice n h) else throw .exceedsStatutoryCap
+
+theorem trace_bounded (t : Taxpayer) (e : Extension) :
+    (trace t e).baseline ≤ (trace t e).limit ∧
+    (trace t e).limit ≤ (trace t e).baseline + 2 :=
+  extension_bounded t e
+
 end HukumID.Tax.KUP3

@@ -15,3 +15,7 @@ root = "LawLint"
 [[lean_exe]]
 name = "pph17"
 root = "PPh17Main"
+
+[[lean_exe]]
+name = "kup3"
+root = "KUP3Main"
