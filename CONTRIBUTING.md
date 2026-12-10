@@ -35,4 +35,4 @@ Include the source and provision, the scope and exclusions, the checks you ran a
 
 Use GitHub Issues for non-sensitive bugs and citation corrections. Include a minimal input, expected and actual results, and the relevant clause. For suspected security issues or exposed sensitive data, use GitHub’s private reporting option if available. Otherwise, ask a maintainer for a private channel without posting details publicly.
 
-See the [compilation checklist](docs/compiling-law.md), [batch ledger](docs/lean-batches.md), and [MIT license](LICENSE). This guide follows the contributor-onboarding recommendations in [Trail of Bits’ open-sourcing guide](https://github.com/trailofbits/skills/blob/main/plugins/open-sourcing/skills/open-sourcing/SKILL.md).
+See the [compilation checklist](docs/compiling-law.md), [batch ledger](docs/lean-batches.md), and [MIT license](LICENSE).
