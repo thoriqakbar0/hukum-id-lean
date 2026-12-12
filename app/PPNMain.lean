@@ -2,14 +2,6 @@ import HukumID.Tax.PPN
 
 open HukumID.Tax.PPN
 
-private def parsePeriod (text : String) : Option Period := do
-  let [yearText, monthText] := text.splitOn "-" | none
-  guard (yearText.length == 4 && monthText.length == 2)
-  let year ← yearText.toNat?
-  let month ← monthText.toNat?
-  guard (year > 0)
-  if valid : 1 ≤ month ∧ month ≤ 12 then some ⟨year, ⟨month, valid⟩⟩ else none
-
 private def parseRegime : String → Option Regime
   | "ordinary" => some .ordinary
   | "other" => some .other
@@ -29,9 +21,7 @@ private def message : Unknown → String
   | .fractionalRupiah => "fractionalRupiah: exact PPN is not a whole rupiah; no rounding modeled"
 
 private def render (trace : Trace) : IO Unit := do
-  let month := trace.period.month.number
-  let monthText := if month < 10 then s!"0{month}" else toString month
-  IO.println s!"Historical PPN model, tax-point month {trace.period.year}-{monthText}"
+  IO.println s!"Historical PPN model, tax-point month {trace.period.render}"
   IO.println "Scope: one ordinary domestic cash sale of taxable goods by a PKP in the Indonesian customs area."
   IO.println "Assumptions: supplied tax-point month and VAT-exclusive Harga Jual DPP; no exemption, special base or special regime."
   IO.println s!"Supplied DPP: Rp{trace.suppliedBase.rupiah}"
@@ -47,7 +37,7 @@ def main (args : List String) : IO UInt32 := do
   let periodArg := args[0]?
   let regimeArg := args[1]?
   let baseArg := args[2]?
-  let period := periodArg.bind parsePeriod
+  let period := periodArg.bind Period.parse?
   let regime := regimeArg.bind parseRegime
   let base := baseArg.bind parseBase
   if (periodArg.isSome && period.isNone) || (regimeArg.isSome && regime.isNone) ||

@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python3 scripts/gen_tax_index.py --check
 python3 scripts/check_corpus.py
+python3 test/test_ocr_law.py
 python3 scripts/national_index.py
 python3 scripts/catalog_inventory.py
 lawcodex_example="$(python3 scripts/lawcodex_index.py --find UU 7 2021 --pasal 43A)"
@@ -136,3 +137,45 @@ ppn_error 1 fractionalRupiah 2010-04 ordinary 9
 ppn_error 1 fractionalRupiah 2010-04 ordinary 11
 ppn_error 2 'Invalid input' 2010-13 ordinary 25000000
 ppn_error 2 'Invalid input' 2010-04 ordinary -10
+
+# UU 42/2009, Penjelasan Pasal 9(4) and (5), PDF pp. 50–51 and 53.
+ppn_months="$(lake exe ppnbalance ordinary 2010-05 2000000 verified 4500000 next 2010-06 3000000 verified 2000000)"
+grep -Fxq 'Carry to 2010-06: Rp2500000' <<<"$ppn_months"
+grep -Fxq 'Opening carry: Rp2500000' <<<"$ppn_months"
+grep -Fxq 'Carry to 2010-07: Rp1500000' <<<"$ppn_months"
+grep -Fq '#page=13' <<<"$ppn_months"
+grep -Fq '#page=14' <<<"$ppn_months"
+grep -Fq '#page=50' <<<"$ppn_months"
+grep -Fq '#page=51' <<<"$ppn_months"
+
+ppn_mixed="$(lake exe ppnbalance ordinary 2010-05 2500000 mixed 1500000 300000 500000)"
+grep -Fxq 'Creditable input PPN: Rp1500000' <<<"$ppn_mixed"
+grep -Fxq 'PPN to remit: Rp1000000' <<<"$ppn_mixed"
+grep -Fq '#page=15' <<<"$ppn_mixed"
+grep -Fq '#page=53' <<<"$ppn_mixed"
+
+for triple in "9 1 0" "10 0 0" "11 0 1"; do
+  read -r credit remit carry <<<"$triple"
+  trace="$(lake exe ppnbalance ordinary 2010-05 10 verified "$credit")"
+  grep -Fxq "PPN to remit: Rp$remit" <<<"$trace"
+  grep -Fxq "Carry to 2010-06: Rp$carry" <<<"$trace"
+done
+
+ppn_balance_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppnbalance "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+ppn_balance_error 1 'outside the ordinary' other 2010-05 0 verified 0
+ppn_balance_error 1 'only May and June' ordinary 2010-04 0 verified 0
+ppn_balance_error 1 'only May and June' ordinary 2010-07 0 verified 0
+ppn_balance_error 1 'missing input tax' ordinary 2010-05 0
+ppn_balance_error 1 'not been verified' ordinary 2010-05 0 verified 0 next 2010-06 0 unverified
+ppn_balance_error 1 'Pasal 9(6)' ordinary 2010-05 3500000 shared
+ppn_balance_error 1 'immediately follow' ordinary 2010-05 0 verified 0 next 2010-05 0 verified 0
+ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified -1
+ppn_balance_error 2 'Usage:' ordinary 2010-5 0 verified 0
+ppn_balance_error 2 'Usage:' ordinary 2010-05 0 mixed 100 20
+ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified 0 next

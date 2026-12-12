@@ -16,6 +16,28 @@ structure Period where
 def Period.key (period : Period) : Nat :=
   period.year * 12 + (period.month.number - 1)
 
+def Period.next (p : Period) : Period :=
+  if h : p.month.number < 12 then ⟨p.year, ⟨p.month.number + 1, by omega⟩⟩
+  else ⟨p.year + 1, ⟨1, by decide⟩⟩
+
+theorem Period.next_key (p : Period) : p.next.key = p.key + 1 := by
+  have := p.month.valid
+  unfold next
+  split <;> simp [key] <;> omega
+
+def Period.parse? (text : String) : Option Period := do
+  let [yearText, monthText] := text.splitOn "-" | none
+  guard (yearText.length == 4 && monthText.length == 2)
+  let year ← yearText.toNat?
+  let month ← monthText.toNat?
+  guard (year > 0)
+  if valid : 1 ≤ month ∧ month ≤ 12 then some ⟨year, ⟨month, valid⟩⟩ else none
+
+def Period.render (period : Period) : String :=
+  let month := period.month.number
+  let monthText := if month < 10 then s!"0{month}" else toString month
+  s!"{period.year}-{monthText}"
+
 inductive Regime where
   | ordinary
   | other
@@ -30,7 +52,7 @@ structure Rate where
   percent : Nat
   deriving DecidableEq, Repr
 
-private def source (provision : String) (page : Nat) : Citation :=
+def source (provision : String) (page : Nat) : Citation :=
   ⟨"UU 42/2009 (amending UU PPN)", provision,
     s!"https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page={page}"⟩
 
