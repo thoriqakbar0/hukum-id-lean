@@ -79,5 +79,41 @@
     "declaration": "calculate",
     "coverage": "scoped",
     "limits": "Output PPN for an ordinary domestic cash sale of taxable goods with a supplied VAT-exclusive selling price and exact whole-rupiah result."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:2",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=13",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (2)",
+    "module": "HukumID/Tax/PPNBalance.lean",
+    "declaration": "explain",
+    "coverage": "scoped",
+    "limits": "May and June 2010 only. Same-month output and verified input PPN are supplied together. No invoice or late-credit determination."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:3",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=14",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (3)",
+    "module": "HukumID/Tax/PPNBalance.lean",
+    "declaration": "remittance",
+    "coverage": "scoped",
+    "limits": "Whole-rupiah output above creditable input and any modeled May excess. No payment procedure or due date."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:4",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=14",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (4)",
+    "module": "HukumID/Tax/PPNBalance.lean",
+    "declaration": "carryForward",
+    "coverage": "scoped",
+    "limits": "Ordinary carry to the following month with no initial carry, year-end, refund exception or special regime. July is only a destination."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:5",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=15",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (5)",
+    "module": "HukumID/Tax/PPNBalance.lean",
+    "declaration": "creditable",
+    "coverage": "scoped",
+    "limits": "Mixed supplies with verified direct attribution in the books. No allocation of shared purchases or determination of eligibility."
   }
 ]

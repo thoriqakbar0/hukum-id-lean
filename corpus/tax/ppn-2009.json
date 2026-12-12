@@ -1,0 +1,26 @@
+{
+  "source": {
+    "instrument": "UU 42/2009",
+    "edition": "Indonesia, promulgated 2009-10-15, LN 150, TLN 5069",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf",
+    "retrievedAt": "2026-12-12T00:30:05Z",
+    "sha256": "a8d57e4828e7f59f1a69d7fd45e40d821b9c9610dee809ea7a6dbef7fa53e071"
+  },
+  "pages": {
+    "6": "Pasal 1 angka 24–25",
+    "13": "Pasal I angka 11, UU PPN Pasal 9 ayat (2)",
+    "14": "Pasal 9 ayat (2b), (3), (4), (4a), (4b)",
+    "15": "Pasal 9 ayat (5)",
+    "16": "Pasal 9 ayat (6)",
+    "17": "Pasal 9 ayat (8), exclusions continued",
+    "18": "Pasal 9 ayat (9)",
+    "24": "Pasal II, effective 2010-04-01",
+    "25": "Promulgation",
+    "49": "Penjelasan Pasal 9 ayat (2)",
+    "50": "Penjelasan Pasal 9 ayat (2b)–(4), May 2010",
+    "51": "Penjelasan Pasal 9 ayat (4), June 2010 and carry to July",
+    "52": "Penjelasan Pasal 9 ayat (5)",
+    "53": "Penjelasan Pasal 9 ayat (5), directly attributable input tax",
+    "54": "Penjelasan Pasal 9 ayat (6), shared input tax"
+  }
+}

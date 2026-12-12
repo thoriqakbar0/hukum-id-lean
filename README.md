@@ -26,7 +26,7 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 | **L0 — Source** | Official text, editions, provenance | **9,834** distinct [Ditjen PP catalog](docs/national-inventory.md) URLs, pinned SHA-256 digests, plus separate [Lexifina](docs/national-inventory.md) and [LawCodex](docs/lawcodex-index.md) discovery indexes | Complete national inventory, current law in force, or clean OCR |
 | **L1 — Structure** | Hierarchies, amendments, citations | [UU 12/2011 hierarchy](HukumID/Legislation/Hierarchy.lean), [Pasal 8(1) → 7(1) reference lint](HukumID/Legislation/ReferenceLint.lean), **30** [UU HPP Pasal 2–3 amendment pointers](HukumID/Tax/HPPIndex.lean), and the [KUP Pasal 43A timeline](HukumID/Tax/KUP43AHistory.lean) | Validity of every regulation or substantive meaning |
 | **L2 — Typed meaning** | Units, bounds, dates, evidence states | Whole-rupiah `PKP`, inclusive/exclusive brackets, WIB timestamps, half-open `Window` ranges, and typed evidence states | Full statute coverage or automatic extraction from prose |
-| **L3 — Executable model** | Deterministic evaluation and proofs | Five historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean), [dated KUP extensions](docs/kup-calendar.md), and [output PPN](HukumID/Tax/PPN.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
+| **L3 — Executable model** | Deterministic evaluation and proofs | Six historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean), [dated KUP extensions](docs/kup-calendar.md), [output PPN](HukumID/Tax/PPN.lean), and [monthly PPN balances](HukumID/Tax/PPNBalance.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
 | **L4 — Judgment & weight** | Disputed facts and legal authority | Explicit `Unknown` / `Abstention` outputs and clause traces so callers see every assumption | Legal authority, fact-finding, or independent legal review (**0** entries reviewed) |
 
 ## What works today
@@ -46,12 +46,13 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 - **KUP Pasal 3 filing period ([Model](HukumID/Tax/KUP3.lean)):** Covers [**3 of 20** citation leaves](docs/coverage.md#kup-pasal-3-coverage-scorecard) in UU 28/2007 (`(3)(b)`, `(3)(c)`, `(4)`): 3 months for individuals, 4 months for entities, plus up to 2 extra months for an externally verified extension notice (`extension_bounded`).
 - **[2022 entity filing date](docs/kup-calendar.md)**. The ordinary deadline was Sunday, 30 April 2023. A verified first notice received that day and specifying 15 May gives a 15 May deadline. The two-month ceiling is 30 June.
 - **[April 2010 output PPN](docs/lean-batches.md#batch-6-output-ppn-on-one-domestic-sale-of-goods)**. A PKP sells taxable goods domestically for Rp25,000,000 before PPN. The model reproduces the statutory example’s Rp2,500,000 output tax and abstains when the calculation would require fractional-rupiah rounding.
+- **[May–June 2010 PPN balances](docs/lean-batches.md#batch-7-monthly-ppn-balances)**. The Pasal 9 example carries Rp2,500,000 from May into June. After offsetting June’s Rp1,000,000 shortfall, Rp1,500,000 carries to July. For mixed supplies, only input tax directly attributed to taxable supplies enters the credit.
 
 ### Boundaries and abstention
 
 - [Source.lean](HukumID/Source.lean) returns `.noMatch`, `.one`, or `.ambiguous` from `resolveAt`, so overlapping versions never silently fall back to list order.
 - CLI tools exit with code `1` and a typed abstention message on out-of-scope years (`pph17 2023 0`), unverified or mismatched-year credits (`pphbalance ... verified 2021 ...`), or unverified/over-cap extensions (`kup3 entity unverified`, `kup3 entity verified 3`).
-- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **9** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
+- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **13** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
 
 ## Try it
 
@@ -64,6 +65,7 @@ lake exe pphbalance 2022 74575000 verified 2022 2148000
 lake exe kup3 entity verified 2
 lake exe kup3date 2022-12-31 verified 2023-04-30 2023-05-15
 lake exe ppn 2010-04 ordinary 25000000
+lake exe ppnbalance ordinary 2010-05 2000000 verified 4500000 next 2010-06 3000000 verified 2000000
 
 # Typed abstentions instead of silent defaults (exit code 1)
 lake exe pph17 2023 0
@@ -78,6 +80,10 @@ python3 scripts/lawcodex_index.py --find UU 7 2021 --pasal 43A
 # Full offline verification suite (GitHub Actions is manual-only)
 bash scripts/check.sh
 ```
+
+To extract official PDF pages locally, follow the [OCRia-nano-1 workflow](docs/ocr.md).
+It checks the source digest and produces page-linked drafts for comparison with the PDF.
+The Lean build and offline checks do not require OCR software or model weights.
 
 ## Vision
 

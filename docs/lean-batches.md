@@ -90,3 +90,70 @@ Zero is a supplied amount. An omitted base is a missing fact. The calculation
 ends at output tax for one sale. Input credits, net remittance, invoice rounding,
 PPnBM, exemptions, exports and alternative tax bases are outside the slice.
 Independent legal review is outstanding.
+
+## Batch 7: monthly PPN balances
+
+The [Lean model](../HukumID/Tax/PPNBalance.lean) replays the example in
+[Penjelasan Pasal 9(4), PDF pp. 50–51](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=50).
+Both inputs are tax amounts in whole rupiah. Supply the output first, then the
+verified creditable input for the same month.
+
+```sh
+lake exe ppnbalance ordinary 2010-05 2000000 verified 4500000 next 2010-06 3000000 verified 2000000
+```
+
+| 2010 period | Output PPN | Creditable input | Opening carry | Remit | Carry to next month |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| May | 2,000,000 | 4,500,000 | 0 | 0 | 2,500,000 |
+| June | 3,000,000 | 2,000,000 | 2,500,000 | 0 | 1,500,000 |
+
+June's output exceeds its own input by Rp1,000,000. The May credit covers that
+amount. The remaining Rp1,500,000 goes to July. July is outside the evaluation
+window. A standalone June run assumes no initial carry and yields Rp1,000,000
+to remit. An exact offset leaves both amounts zero. The proof
+`two_months_conserve` checks that the intermediate credit cancels once across
+the two periods. Removing the carry in a scratch copy breaks the proof.
+
+For [Pasal 9(5), PDF pp. 52–53](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=53),
+`mixed` supplies three verified input amounts in order of attribution to
+taxable, non-taxable, and exempt supplies. The printed example gives
+Rp2,500,000 of output and Rp1,500,000 of creditable input. The example leaves
+the month unspecified. We use May and compute Rp1,000,000 to remit.
+The separate [Pasal 9(6) example](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=54)
+has shared costs. The model abstains there.
+
+```sh
+lake exe ppnbalance ordinary 2010-05 2500000 mixed 1500000 300000 500000
+lake exe ppnbalance ordinary 2010-05 3500000 shared  # Unknown, exit 1
+```
+
+**Scope.** The caller attests that one Indonesian PKP has no initial credit
+balance and neither month is a fiscal year-end or closure. The caller verifies
+the books, invoices, credit eligibility and the absence of a special regime or
+refund exception. Missing or unverified inputs, an unsupported period, or
+nonconsecutive rows leave the run unresolved. The model excludes later
+invoices under Pasal 9(9), refunds, filing, assessments and payment deadlines.
+It does not infer monthly totals from the April single-sale model.
+
+**Edition and checks.** UU 42/2009 Pasal I angka 11 amended UU 8/1983.
+The [source record](../corpus/tax/ppn-2009.json) pins the Ministry of Finance
+PDF, retrieval time, commencement and pages for [local extraction](ocr.md).
+[Pasal 9(2)](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=13)
+pairs the period's input and output,
+[paragraphs (3) and (4)](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=14)
+govern the differences, and
+[paragraph (5)](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=15)
+limits directly attributable input. Pasal II sets 1 April 2010 as commencement.
+The [JDIH history](https://jdih.kemenkeu.go.id/dok/uu-8-tahun-1983/files)
+places the later 2020 and 2021 amendments outside these months.
+
+| Additional cross-check | Retrieved UTC | SHA-256 |
+| --- | --- | --- |
+| [PMK 72/PMK.03/2010, Pasal 2 and 12](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/72~PMK.03~2010Per.htm) covers carry and refund exceptions from 1 April 2010. | 2026-12-12 00:33:43 | `a505fba0d7f9e00020071d4ecd3646d0f571485cff531358fd149d8a13c1c5ab` |
+| [PMK 78/PMK.03/2010, Pasal 2–3 and 10](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm) addresses uncertain attribution from 1 April 2010. Its allocation method is excluded. | 2026-12-12 00:33:46 | `1cc46a0fd6212f7014848f48d8eb17b34602f13d1364c9cc9ba67aab9fc853d7` |
+| [MK summary, 68/PUU-XVII/2019, p. 1](https://s.mkri.id/public/content/persidangan/sinopsis/sinopsis_perkara_695_Ikhtisar%2068PUU2019.pdf#page=1) records rejection of a challenge including Pasal 9(2) on 26 February 2020. The model makes no retroactive registration determination. | 2026-12-12 00:34:24 | `4253e1aa755a67b9f090da73261381a810010180fa253172cb0eb61b1a1aa686` |
+
+**Coverage on 12 December 2026.** Of the four selected paragraphs (2), (3),
+(4) and (5), four are sourced, indexed, typed and executable within this
+scope. Zero have independent legal review. This count covers only these
+paragraphs. Other provisions cited for context and exclusions do not count.

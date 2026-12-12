@@ -19,7 +19,11 @@ overlapping records. Hierarchy rank alone supplies no tie-breaker.
 
 The [April 2010 PPN transaction](lean-batches.md#batch-6-output-ppn-on-one-domestic-sale-of-goods)
 uses its own selling-price base, tax period and regime. Its source-linked
-result ends at the seller's output tax for one supply. Computing a period
-balance would require separate evidence for input PPN and credit eligibility.
+result ends at the seller's output tax for one supply.
+
+The [May–June 2010 PPN balance](lean-batches.md#batch-7-monthly-ppn-balances)
+takes monthly tax totals and verified input evidence. It shares the PPN
+period type and enactment links with the April sale. Only the excess computed
+for May can enter June as a carry in the two-month run.
 
 Extract shared code when two implemented cases establish the same contract.
