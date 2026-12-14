@@ -179,3 +179,66 @@ ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified -1
 ppn_balance_error 2 'Usage:' ordinary 2010-5 0 verified 0
 ppn_balance_error 2 'Usage:' ordinary 2010-05 0 mixed 100 20
 ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified 0 next
+
+late_credit="$(lake exe ppnlate 2010-07 2010-10 yes yes yes)"
+grep -Fxq 'Later-period route supported: 2010-07 → 2010-10' <<<"$late_credit"
+for page in 18 24 58 59; do
+  grep -Fq "#page=$page" <<<"$late_credit"
+done
+
+ppn_late_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppnlate "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+
+ppn_late_error 1 'beyondLaterWindow' 2010-07 2010-11 yes yes yes
+ppn_late_error 1 'notLater' 2010-07 2010-07 yes yes yes
+ppn_late_error 1 'unverified: no audit' 2010-07 2010-10 yes yes unknown
+ppn_late_error 1 'conditionNotMet: input PPN not deducted or capitalized' 2010-07 2010-10 yes no yes
+ppn_late_error 1 'unsupportedPeriod' 2010-11 2011-01 yes yes yes
+ppn_late_error 2 'Usage:' 2010-07 2010-10 yes yes
+
+shared_input="$(lake exe ppnshared 2011-02 verified-shared 20000000 70 100)"
+grep -Fxq 'Provisional shared input PPN credit: Rp14000000' <<<"$shared_input"
+grep -Fxq 'Forecast share: 70/100' <<<"$shared_input"
+grep -Fq 'PMK 78/PMK.03/2010, Pasal 3:' <<<"$shared_input"
+
+ppn_shared_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppnshared "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+
+ppn_shared_error 1 'missingFacts' 2011-02 verified-shared
+ppn_shared_error 1 'unverifiedScope' 2011-02 unverified 20000000 70 100
+ppn_shared_error 1 'fractionalRupiah' 2011-02 verified-shared 1 1 2
+ppn_shared_error 1 'zeroForecastTotal' 2011-02 verified-shared 1 0 0
+ppn_shared_error 1 'qualifyingExceedsTotal' 2011-02 verified-shared 0 2 1
+ppn_shared_error 1 'unsupportedPeriod' 2014-02 verified-shared 20000000 70 100
+ppn_shared_error 2 'Usage:' 2011-02 verified-shared -1 70 100
+
+adjustment="$(lake exe ppnsharedadjust 2012-03 verified-truck 20000000 14000000 60000000000 100000000000)"
+grep -Fxq 'Previously credited annual portion: Rp3500000' <<<"$adjustment"
+grep -Fxq 'Recalculated annual input PPN: Rp3000000' <<<"$adjustment"
+grep -Fxq 'Add credit: Rp0' <<<"$adjustment"
+grep -Fxq 'Reduce credit: Rp500000' <<<"$adjustment"
+grep -Fq 'PMK 78/PMK.03/2010, Pasal 5:' <<<"$adjustment"
+
+ppn_adjustment_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppnsharedadjust "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+
+ppn_adjustment_error 1 'outsideFirstThreeMonths' 2012-04 verified-truck 20000000 14000000 60 100
+ppn_adjustment_error 1 'initialCreditExceedsInput' 2012-03 verified-truck 20000000 21000000 60 100
+ppn_adjustment_error 1 'unverifiedScope' 2012-03 unverified 20000000 14000000 60 100
+ppn_adjustment_error 1 'fractionalRupiah' 2012-03 verified-truck 20000000 14000001 60 100
+ppn_adjustment_error 2 'Usage:' 2012-03 verified-truck 20000000 14000000 60

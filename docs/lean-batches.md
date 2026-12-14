@@ -157,3 +157,114 @@ places the later 2020 and 2021 amendments outside these months.
 (4) and (5), four are sourced, indexed, typed and executable within this
 scope. Zero have independent legal review. This count covers only these
 paragraphs. Other provisions cited for context and exclusions do not count.
+
+## Batch 8: later-period PPN input credits
+
+[Pasal 9(9), PDF p. 18](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=18)
+allows an eligible, not-yet-credited input to be taken in a later tax period
+within three months of the original period's end, subject to the accounting
+and audit conditions. The [explanation, PDF pp. 58–59](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=58)
+illustrates an invoice dated 7 July 2010. The example permits crediting in
+July or through October. This model covers only the later-period route:
+August through October, not July. November is outside that route, not a
+finding that the credit is lost. The explanation addresses correcting the
+original SPT separately; this model does not evaluate that option.
+
+```sh
+lake exe ppnlate 2010-07 2010-10 yes yes yes      # supported
+lake exe ppnlate 2010-07 2010-11 yes yes yes      # outside later-period window
+lake exe ppnlate 2010-07 2010-10 yes yes unknown  # audit status not established
+```
+
+The last three arguments attest respectively that this is an ordinary,
+otherwise eligible input that has not already been credited; that the input
+tax was neither expensed nor capitalized; and that no audit has been
+conducted. `no` means the stated condition is not met; `unknown` means it
+has not been verified. Both stop the route, with different explanations.
+
+**Scope and provenance.** Both supplied periods must fall in April–December
+2010. This is a software boundary, not the law's sunset. [Pasal II, PDF p. 24](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=24)
+starts the edition on 1 April 2010; the [JDIH history](https://jdih.kemenkeu.go.id/dok/uu-8-tahun-1983/files)
+lists subsequent statutory amendments after the fixture. The [existing PDF pin](../corpus/tax/ppn-2009.json)
+matched the downloaded bytes. The model does not infer the origin period from
+an invoice, decide if a credit is eligible, compute its amount, update a
+monthly balance, prevent duplicate claims across calls, decide when an audit
+legally begins, or evaluate current law.
+
+**Verification.** A successful trace carries Lean proofs that the claimed
+month is strictly later and no more than three months after the original one,
+and that all three prerequisite attestations are confirmed. Local tests
+exercise October versus November, same and earlier periods, unknown versus
+contradicted evidence, and missing, overlapping, and wrong sources. This is one
+additional partial provision record, not an independently reviewed legal rule.
+
+## Batch 9: provisional shared PPN input
+
+[UU PPN Pasal 9(6), PDF p. 16](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=16)
+delegates the allocation of shared input tax when the taxable share cannot
+be determined directly. [PMK 78/PMK.03/2010, Pasal 2–3 and Lampiran II](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm)
+gives the initial calculation. Examples 1 and 3 each use Rp20,000,000 of
+input tax and a 70% estimate, giving a provisional Rp14,000,000 in February
+and April 2011 respectively.
+
+```sh
+lake exe ppnshared 2011-02 verified-shared 20000000 70 100
+lake exe ppnshared 2011-04 verified-shared 20000000 7 10
+lake exe ppnshared 2011-02 verified-shared 1 1 2  # fractional rupiah: unknown
+```
+
+**Inputs.** The caller attests to a PKP and otherwise eligible input related
+to mixed supplies that cannot be directly attributed, outside the special
+schemes excluded by PMK Pasal 7. Supply comparable estimated weights for
+qualifying and total supplies, not realized sales and not an inferred ratio
+from output VAT. The model does not choose the forecast basis. Lean proves
+that every successful credit equals the intended ratio exactly and does not
+exceed the supplied input. Zero total, a qualifying share above the total,
+missing facts, or a fraction of one rupiah stop the calculation.
+
+**Provenance and limits.** Only the two example months are supported. PMK
+Pasal 10 states 1 April 2010 commencement; the instrument was promulgated on
+5 April 2010 (BN 168). The official HTML bytes retrieved for this batch
+matched SHA-256 `1cc46a0fd6212f7014848f48d8eb17b34602f13d1364c9cc9ba67aab9fc853d7`.
+Its annex heading contains an apparent instrument-number transcription
+artifact; the instrument index, main heading, Pasal 8 annex reference and
+worked figures are used together. The [JDIH history](https://jdih.kemenkeu.go.id/dok/78-pmk-03-2010/overview)
+and [replacement instrument](https://jdih.kemenkeu.go.id/dok/186-pmk-03-2022)
+separate this original rule from later editions. A `ppnshared` result is
+not a final credit or an input to `ppnbalance` by default. Annual
+recalculation, invoice eligibility and current law are outside this command.
+Independent legal review has not been recorded.
+
+## Batch 10: annual PPN adjustment for one shared truck
+
+[PMK 78/PMK.03/2010, Pasal 4(2)(a), Pasal 5 and Lampiran II Contoh 3](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm)
+describe revisiting a truck's provisional input credit using actual figures
+for the financial year. In the April 2011 example, Rp20,000,000 of input tax
+had a Rp14,000,000 provisional credit. With 60% qualifying realized turnover,
+the regulation's four-year life gives Rp3,000,000 for one year, against
+Rp3,500,000 originally credited for that year. The example reduces input
+credit by Rp500,000 in March 2012.
+
+```sh
+lake exe ppnsharedadjust 2012-03 verified-truck 20000000 14000000 60000000000 100000000000
+lake exe ppnsharedadjust 2012-04 verified-truck 20000000 14000000 60 100  # outside the modeled period
+```
+
+**Scope.** The attestation covers a qualifying four-year truck acquired in
+2011 and still in the modeled adjustment life, ordinary PKP, calendar-year
+books, and the verified amounts for that same truck and year. Supply the
+original input tax, the credit **actually taken**, and actual qualifying and
+total turnover. Do not substitute the forecast from `ppnshared` for the
+verified original claim. Pasal 5's first three months are January–March 2012
+for these books, not the due date for submitting any return. Pasal 6's ended
+life and Pasal 7's special-scheme cases are outside the slice. It does not
+handle other financial years, later amendments or a replacement
+edition, multiple assets, the one-year-or-less regime, real-case
+classification, or a net return. Partial rupiah calculations abstain.
+
+**Checks.** Lean proves the recomputed amount exactly follows the
+four-year ratio, the signed change conserves the credit difference, and
+each change direction occurs only on the matching side of equality.
+The March result is source-derived; increase and zero-delta fixtures are
+synthetic controls within the same modeled year. The HTML source digest
+is the one recorded in Batch 9. Independent legal review remains outstanding.

@@ -115,5 +115,50 @@
     "declaration": "creditable",
     "coverage": "scoped",
     "limits": "Mixed supplies with verified direct attribution in the books. No allocation of shared purchases or determination of eligibility."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:9",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=18",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (9)",
+    "module": "HukumID/Tax/PPNLateCredit.lean",
+    "declaration": "explain",
+    "coverage": "partial",
+    "limits": "Later-period route only, with both periods in April–December 2010 and attested prerequisites. No eligibility finding, amount, same-month claim, corrected return or current-law conclusion."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:6",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=16",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (6)",
+    "module": "HukumID/Tax/PPNSharedInput.lean",
+    "declaration": "explain",
+    "coverage": "partial",
+    "limits": "Separate initial shared-input allocation for February and April 2011 with verified scope and a supplied forecast. Not included automatically in ppnbalance."
+  },
+  {
+    "id": "ID:PMK:2010:78:3",
+    "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm",
+    "pinpoint": "PMK 78/PMK.03/2010 Pasal 3, initial allocation",
+    "module": "HukumID/Tax/PPNSharedInput.lean",
+    "declaration": "calculate",
+    "coverage": "scoped",
+    "limits": "Requires a positive total, an attested comparable forecast, and an exact whole-rupiah result. Does not infer the share or eligibility."
+  },
+  {
+    "id": "ID:PMK:2010:78:4:2:a:T:2",
+    "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm",
+    "pinpoint": "PMK 78/PMK.03/2010 Pasal 4 ayat (2) huruf a, T angka 2",
+    "module": "HukumID/Tax/PPNSharedAdjustment.lean",
+    "declaration": "addCredit",
+    "coverage": "partial",
+    "limits": "Signed adjustment for one qualifying truck, for 2011 calendar financial-year books, on verified originally credited input and actual turnover. Does not classify an asset, handle land/buildings or calculate later years."
+  },
+  {
+    "id": "ID:PMK:2010:78:5",
+    "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm",
+    "pinpoint": "PMK 78/PMK.03/2010 Pasal 5, adjustment period",
+    "module": "HukumID/Tax/PPNSharedAdjustment.lean",
+    "declaration": "explain",
+    "coverage": "partial",
+    "limits": "January–March 2012 adjustment period for the calendar financial year ending December 2011; not a filing date or computation of the net return."
   }
 ]
