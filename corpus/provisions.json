@@ -115,5 +115,14 @@
     "declaration": "creditable",
     "coverage": "scoped",
     "limits": "Mixed supplies with verified direct attribution in the books. No allocation of shared purchases or determination of eligibility."
+  },
+  {
+    "id": "ID:UU:2009:42:PPN:9:9",
+    "url": "https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=18",
+    "pinpoint": "Pasal I angka 11, UU PPN Pasal 9 ayat (9)",
+    "module": "HukumID/Tax/PPNLateCredit.lean",
+    "declaration": "explain",
+    "coverage": "partial",
+    "limits": "Later-period route only, with both periods in April–December 2010 and attested prerequisites. No eligibility finding, amount, same-month claim, corrected return or current-law conclusion."
   }
 ]

@@ -10,3 +10,4 @@ import HukumID.Tax.PPhAnnualBalance
 import HukumID.Tax.KUP3Date
 import HukumID.Tax.PPN
 import HukumID.Tax.PPNBalance
+import HukumID.Tax.PPNLateCredit

@@ -157,3 +157,43 @@ places the later 2020 and 2021 amendments outside these months.
 (4) and (5), four are sourced, indexed, typed and executable within this
 scope. Zero have independent legal review. This count covers only these
 paragraphs. Other provisions cited for context and exclusions do not count.
+
+## Batch 8: later-period PPN input credits
+
+[Pasal 9(9), PDF p. 18](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=18)
+allows an eligible, not-yet-credited input to be taken in a later tax period
+within three months of the original period's end, subject to the accounting
+and audit conditions. The [explanation, PDF pp. 58–59](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=58)
+illustrates an invoice dated 7 July 2010. The example permits crediting in
+July or through October. This model covers only the later-period route:
+August through October, not July. November is outside that route, not a
+finding that the credit is lost. The explanation addresses correcting the
+original SPT separately; this model does not evaluate that option.
+
+```sh
+lake exe ppnlate 2010-07 2010-10 yes yes yes      # supported
+lake exe ppnlate 2010-07 2010-11 yes yes yes      # outside later-period window
+lake exe ppnlate 2010-07 2010-10 yes yes unknown  # audit status not established
+```
+
+The last three arguments attest respectively that this is an ordinary,
+otherwise eligible input that has not already been credited; that the input
+tax was neither expensed nor capitalized; and that no audit has been
+conducted. `no` means the stated condition is not met; `unknown` means it
+has not been verified. Both stop the route, with different explanations.
+
+**Scope and provenance.** Both supplied periods must fall in April–December
+2010. This is a software boundary, not the law's sunset. [Pasal II, PDF p. 24](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=24)
+starts the edition on 1 April 2010; the [JDIH history](https://jdih.kemenkeu.go.id/dok/uu-8-tahun-1983/files)
+lists subsequent statutory amendments after the fixture. The [existing PDF pin](../corpus/tax/ppn-2009.json)
+matched the downloaded bytes. The model does not infer the origin period from
+an invoice, decide if a credit is eligible, compute its amount, update a
+monthly balance, prevent duplicate claims across calls, decide when an audit
+legally begins, or evaluate current law.
+
+**Verification.** A successful trace carries Lean proofs that the claimed
+month is strictly later and no more than three months after the original one,
+and that all three prerequisite attestations are confirmed. Local tests
+exercise October versus November, same and earlier periods, unknown versus
+contradicted evidence, and missing, overlapping, and wrong sources. This is one
+additional partial provision record, not an independently reviewed legal rule.

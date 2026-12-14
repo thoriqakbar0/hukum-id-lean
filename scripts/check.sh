@@ -179,3 +179,24 @@ ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified -1
 ppn_balance_error 2 'Usage:' ordinary 2010-5 0 verified 0
 ppn_balance_error 2 'Usage:' ordinary 2010-05 0 mixed 100 20
 ppn_balance_error 2 'Usage:' ordinary 2010-05 0 verified 0 next
+
+late_credit="$(lake exe ppnlate 2010-07 2010-10 yes yes yes)"
+grep -Fxq 'Later-period route supported: 2010-07 → 2010-10' <<<"$late_credit"
+for page in 18 24 58 59; do
+  grep -Fq "#page=$page" <<<"$late_credit"
+done
+
+ppn_late_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe ppnlate "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+
+ppn_late_error 1 'beyondLaterWindow' 2010-07 2010-11 yes yes yes
+ppn_late_error 1 'notLater' 2010-07 2010-07 yes yes yes
+ppn_late_error 1 'unverified: no audit' 2010-07 2010-10 yes yes unknown
+ppn_late_error 1 'conditionNotMet: input PPN not deducted or capitalized' 2010-07 2010-10 yes no yes
+ppn_late_error 1 'unsupportedPeriod' 2010-11 2011-01 yes yes yes
+ppn_late_error 2 'Usage:' 2010-07 2010-10 yes yes
