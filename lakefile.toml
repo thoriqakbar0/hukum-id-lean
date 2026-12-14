@@ -10,6 +10,15 @@ name = "HukumIDTests"
 srcDir = "test"
 
 [[lean_exe]]
+name = "annualleave"
+root = "AnnualLeaveMain"
+srcDir = "app"
+
+[[lean_lib]]
+name = "AnnualLeaveTests"
+srcDir = "test"
+
+[[lean_exe]]
 name = "lawlint"
 root = "LawLint"
 srcDir = "app"

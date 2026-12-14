@@ -10,6 +10,31 @@ lawcodex_example="$(python3 scripts/lawcodex_index.py --find UU 7 2021 --pasal 4
 grep -Fq '#L552' <<<"$lawcodex_example"
 grep -Fq '#L3042' <<<"$lawcodex_example"
 lake build
+lake build AnnualLeaveTests
+
+leave_trace="$(lake exe annualleave 2019 ordinary-employee 12 taken-under-right)"
+grep -Fxq 'Modeled annual leave minimum: 12 working days' <<<"$leave_trace"
+grep -Fxq 'Wage treatment: full wage during verified statutory annual leave' <<<"$leave_trace"
+grep -Fq 'Pasal 84' <<<"$leave_trace"
+
+leave_unknown="$(lake exe annualleave 2019 ordinary-employee 12 unverified-use)"
+grep -Fxq 'Modeled annual leave minimum: 12 working days' <<<"$leave_unknown"
+grep -Fxq 'Wage treatment: unknown without verified statutory annual leave use' <<<"$leave_unknown"
+if grep -Fq 'Pasal 84' <<<"$leave_unknown"; then exit 1; fi
+
+leave_error() {
+  local expected_status="$1" reason="$2" output status=0
+  shift 2
+  output="$(lake exe annualleave "$@" 2>&1)" || status=$?
+  [[ "$status" = "$expected_status" ]]
+  grep -Fq "$reason" <<<"$output"
+}
+leave_error 1 'belowServiceThreshold' 2019 ordinary-employee 11 floor-only
+leave_error 1 'unverifiedService' 2019 ordinary-employee unverified floor-only
+leave_error 1 'unsupportedScope' 2019 other 12 floor-only
+leave_error 1 'unsupportedYear' 2020 ordinary-employee 12 floor-only
+leave_error 2 'Usage:' 2019 ordinary-employee -1 floor-only
+
 lake exe lawlint
 trace="$(lake exe pph17 2022 60001000)"
 grep -Fxq 'Modeled schedule total: Rp3000150' <<<"$trace"

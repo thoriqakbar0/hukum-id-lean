@@ -1,5 +1,23 @@
 [
   {
+    "id": "ID:UU:2003:13:79:2:c",
+    "url": "https://peraturan.bpk.go.id/Download/31128/UU%20Nomor%2013%20Tahun%202003.pdf#page=32",
+    "pinpoint": "Original UU 13/2003 Pasal 79 ayat (2) huruf c",
+    "module": "HukumID/Labor/AnnualLeave.lean",
+    "declaration": "explain",
+    "coverage": "scoped",
+    "limits": "2019 ordinary employment, no applicable special long-rest regime; attested completed uninterrupted months. Statutory floor only, not dates, balance, or current law."
+  },
+  {
+    "id": "ID:UU:2003:13:84:79:2:c",
+    "url": "https://peraturan.bpk.go.id/Download/31128/UU%20Nomor%2013%20Tahun%202003.pdf#page=33",
+    "pinpoint": "Original UU 13/2003 Pasal 84 insofar as it refers to annual leave",
+    "module": "HukumID/Labor/AnnualLeave.lean",
+    "declaration": "wageTreatment",
+    "coverage": "partial",
+    "limits": "2019 ordinary employment only. Full wage if actual use of the statutory annual leave right is verified; no wage amount or other listed rights."
+  },
+  {
     "id": "ID:UU:2011:12:7",
     "url": "https://peraturan.bpk.go.id/Details/39188/uu-no-12-tahun-2011",
     "pinpoint": "Pasal 7 ayat (1)-(2); lihat juga riwayat perubahan UU 15/2019 dan UU 13/2022",
