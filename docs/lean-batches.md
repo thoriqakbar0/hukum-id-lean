@@ -197,3 +197,40 @@ and that all three prerequisite attestations are confirmed. Local tests
 exercise October versus November, same and earlier periods, unknown versus
 contradicted evidence, and missing, overlapping, and wrong sources. This is one
 additional partial provision record, not an independently reviewed legal rule.
+
+## Batch 9: provisional shared PPN input
+
+[UU PPN Pasal 9(6), PDF p. 16](https://jdih.kemenkeu.go.id/api/download/7ba0c9a6-d0dd-4d7f-a8a8-b4099b3c321c/42TAHUN2009UU.pdf#page=16)
+delegates the allocation of shared input tax when the taxable share cannot
+be determined directly. [PMK 78/PMK.03/2010, Pasal 2–3 and Lampiran II](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm)
+gives the initial calculation. Examples 1 and 3 each use Rp20,000,000 of
+input tax and a 70% estimate, giving a provisional Rp14,000,000 in February
+and April 2011 respectively.
+
+```sh
+lake exe ppnshared 2011-02 verified-shared 20000000 70 100
+lake exe ppnshared 2011-04 verified-shared 20000000 7 10
+lake exe ppnshared 2011-02 verified-shared 1 1 2  # fractional rupiah: unknown
+```
+
+**Inputs.** The caller attests to a PKP and otherwise eligible input related
+to mixed supplies that cannot be directly attributed, outside the special
+schemes excluded by PMK Pasal 7. Supply comparable estimated weights for
+qualifying and total supplies, not realized sales and not an inferred ratio
+from output VAT. The model does not choose the forecast basis. Lean proves
+that every successful credit equals the intended ratio exactly and does not
+exceed the supplied input. Zero total, a qualifying share above the total,
+missing facts, or a fraction of one rupiah stop the calculation.
+
+**Provenance and limits.** Only the two example months are supported. PMK
+Pasal 10 states 1 April 2010 commencement; the instrument was promulgated on
+5 April 2010 (BN 168). The official HTML bytes retrieved for this batch
+matched SHA-256 `1cc46a0fd6212f7014848f48d8eb17b34602f13d1364c9cc9ba67aab9fc853d7`.
+Its annex heading contains an apparent instrument-number transcription
+artifact; the instrument index, main heading, Pasal 8 annex reference and
+worked figures are used together. The [JDIH history](https://jdih.kemenkeu.go.id/dok/78-pmk-03-2010/overview)
+and [replacement instrument](https://jdih.kemenkeu.go.id/dok/186-pmk-03-2022)
+separate this original rule from later editions. A `ppnshared` result is
+not a final credit or an input to `ppnbalance` by default. Annual
+recalculation, invoice eligibility and current law are outside this command.
+Independent legal review has not been recorded.
