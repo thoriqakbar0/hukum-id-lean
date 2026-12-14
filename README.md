@@ -58,7 +58,7 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 
 - [Source.lean](HukumID/Source.lean) returns `.noMatch`, `.one`, or `.ambiguous` from `resolveAt`, so overlapping versions never silently fall back to list order.
 - CLI tools exit with code `1` and a typed abstention message on out-of-scope years (`pph17 2023 0`), unverified or mismatched-year credits (`pphbalance ... verified 2021 ...`), or unverified/over-cap extensions (`kup3 entity unverified`, `kup3 entity verified 3`).
-- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **18** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
+- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. The entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
 
 ## Try it
 
