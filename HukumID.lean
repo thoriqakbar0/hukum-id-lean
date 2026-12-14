@@ -12,3 +12,4 @@ import HukumID.Tax.PPN
 import HukumID.Tax.PPNBalance
 import HukumID.Tax.PPNLateCredit
 import HukumID.Tax.PPNSharedInput
+import HukumID.Tax.PPNSharedAdjustment

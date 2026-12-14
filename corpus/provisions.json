@@ -142,5 +142,23 @@
     "declaration": "calculate",
     "coverage": "scoped",
     "limits": "Requires a positive total, an attested comparable forecast, and an exact whole-rupiah result. Does not infer the share or eligibility."
+  },
+  {
+    "id": "ID:PMK:2010:78:4:2:a:T:2",
+    "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm",
+    "pinpoint": "PMK 78/PMK.03/2010 Pasal 4 ayat (2) huruf a, T angka 2",
+    "module": "HukumID/Tax/PPNSharedAdjustment.lean",
+    "declaration": "addCredit",
+    "coverage": "partial",
+    "limits": "Signed adjustment for one qualifying truck, for 2011 calendar financial-year books, on verified originally credited input and actual turnover. Does not classify an asset, handle land/buildings or calculate later years."
+  },
+  {
+    "id": "ID:PMK:2010:78:5",
+    "url": "https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm",
+    "pinpoint": "PMK 78/PMK.03/2010 Pasal 5, adjustment period",
+    "module": "HukumID/Tax/PPNSharedAdjustment.lean",
+    "declaration": "explain",
+    "coverage": "partial",
+    "limits": "January–March 2012 adjustment period for the calendar financial year ending December 2011; not a filing date or computation of the net return."
   }
 ]

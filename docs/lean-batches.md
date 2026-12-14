@@ -234,3 +234,37 @@ separate this original rule from later editions. A `ppnshared` result is
 not a final credit or an input to `ppnbalance` by default. Annual
 recalculation, invoice eligibility and current law are outside this command.
 Independent legal review has not been recorded.
+
+## Batch 10: annual PPN adjustment for one shared truck
+
+[PMK 78/PMK.03/2010, Pasal 4(2)(a), Pasal 5 and Lampiran II Contoh 3](https://jdih.kemenkeu.go.id/api/download/fulltext/2010/78~PMK.03~2010Per.htm)
+describe revisiting a truck's provisional input credit using actual figures
+for the financial year. In the April 2011 example, Rp20,000,000 of input tax
+had a Rp14,000,000 provisional credit. With 60% qualifying realized turnover,
+the regulation's four-year life gives Rp3,000,000 for one year, against
+Rp3,500,000 originally credited for that year. The example reduces input
+credit by Rp500,000 in March 2012.
+
+```sh
+lake exe ppnsharedadjust 2012-03 verified-truck 20000000 14000000 60000000000 100000000000
+lake exe ppnsharedadjust 2012-04 verified-truck 20000000 14000000 60 100  # outside the modeled period
+```
+
+**Scope.** The attestation covers a qualifying four-year truck acquired in
+2011 and still in the modeled adjustment life, ordinary PKP, calendar-year
+books, and the verified amounts for that same truck and year. Supply the
+original input tax, the credit **actually taken**, and actual qualifying and
+total turnover. Do not substitute the forecast from `ppnshared` for the
+verified original claim. Pasal 5's first three months are January–March 2012
+for these books, not the due date for submitting any return. Pasal 6's ended
+life and Pasal 7's special-scheme cases are outside the slice. It does not
+handle other financial years, later amendments or a replacement
+edition, multiple assets, the one-year-or-less regime, real-case
+classification, or a net return. Partial rupiah calculations abstain.
+
+**Checks.** Lean proves the recomputed amount exactly follows the
+four-year ratio, the signed change conserves the credit difference, and
+each change direction occurs only on the matching side of equality.
+The March result is source-derived; increase and zero-delta fixtures are
+synthetic controls within the same modeled year. The HTML source digest
+is the one recorded in Batch 9. Independent legal review remains outstanding.

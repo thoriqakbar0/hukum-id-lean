@@ -26,7 +26,7 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 | **L0 — Source** | Official text, editions, provenance | **9,834** distinct [Ditjen PP catalog](docs/national-inventory.md) URLs, pinned SHA-256 digests, plus separate [Lexifina](docs/national-inventory.md) and [LawCodex](docs/lawcodex-index.md) discovery indexes | Complete national inventory, current law in force, or clean OCR |
 | **L1 — Structure** | Hierarchies, amendments, citations | [UU 12/2011 hierarchy](HukumID/Legislation/Hierarchy.lean), [Pasal 8(1) → 7(1) reference lint](HukumID/Legislation/ReferenceLint.lean), **30** [UU HPP Pasal 2–3 amendment pointers](HukumID/Tax/HPPIndex.lean), and the [KUP Pasal 43A timeline](HukumID/Tax/KUP43AHistory.lean) | Validity of every regulation or substantive meaning |
 | **L2 — Typed meaning** | Units, bounds, dates, evidence states | Whole-rupiah `PKP`, inclusive/exclusive brackets, WIB timestamps, half-open `Window` ranges, and typed evidence states | Full statute coverage or automatic extraction from prose |
-| **L3 — Executable model** | Deterministic evaluation and proofs | Eight historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean), [dated KUP extensions](docs/kup-calendar.md), [output PPN](HukumID/Tax/PPN.lean), [monthly PPN balances](HukumID/Tax/PPNBalance.lean), [late PPN input credits](HukumID/Tax/PPNLateCredit.lean), and [provisional shared-input allocation](HukumID/Tax/PPNSharedInput.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
+| **L3 — Executable model** | Deterministic evaluation and proofs | Nine historical tax slices ([PPh Pasal 17](HukumID/Tax/PPh17.lean), [2022 PPh annual balance](HukumID/Tax/PPhAnnualBalance.lean), [KUP Pasal 3](HukumID/Tax/KUP3.lean), [dated KUP extensions](docs/kup-calendar.md), [output PPN](HukumID/Tax/PPN.lean), [monthly PPN balances](HukumID/Tax/PPNBalance.lean), [late PPN input credits](HukumID/Tax/PPNLateCredit.lean), [provisional shared-input allocation](HukumID/Tax/PPNSharedInput.lean), and [annual adjustment for a shared truck](HukumID/Tax/PPNSharedAdjustment.lean)) checked against source-derived fixtures | Current-year applicability, filing advice, or unmodeled exceptions |
 | **L4 — Judgment & weight** | Disputed facts and legal authority | Explicit `Unknown` / `Abstention` outputs and clause traces so callers see every assumption | Legal authority, fact-finding, or independent legal review (**0** entries reviewed) |
 
 ## What works today
@@ -52,11 +52,13 @@ Both a citation linker and an executable calculator are useful. Calling one the 
 
 - **[Provisional shared PPN input](docs/lean-batches.md#batch-9-provisional-shared-ppn-input)**. A verified shared purchase has Rp20,000,000 of input PPN and a 70% qualifying forecast. Under the original PMK guideline, the initial credit is Rp14,000,000. The monthly balance command still rejects unallocated shared inputs.
 
+- **[Annual adjustment for a shared truck](docs/lean-batches.md#batch-10-annual-ppn-adjustment-for-one-shared-truck)**. Replays the PMK’s 2011 truck example: recalculated annual credit of Rp3,000,000 versus Rp3,500,000 previously allocated to the year, a reduction of Rp500,000.
+
 ### Boundaries and abstention
 
 - [Source.lean](HukumID/Source.lean) returns `.noMatch`, `.one`, or `.ambiguous` from `resolveAt`, so overlapping versions never silently fall back to list order.
 - CLI tools exit with code `1` and a typed abstention message on out-of-scope years (`pph17 2023 0`), unverified or mismatched-year credits (`pphbalance ... verified 2021 ...`), or unverified/over-cap extensions (`kup3 entity unverified`, `kup3 entity verified 3`).
-- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **16** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
+- Human judgment stays upstream: computing PKP from gross income and PTKP, determining credit eligibility, verifying extension notices, determining case-specific relief, and applying court standards. All **18** entries in [provisions.json](corpus/provisions.json) are `scoped` or `partial`, with **0** independently reviewed by a lawyer.
 
 ## Try it
 
@@ -72,6 +74,7 @@ lake exe ppn 2010-04 ordinary 25000000
 lake exe ppnbalance ordinary 2010-05 2000000 verified 4500000 next 2010-06 3000000 verified 2000000
 lake exe ppnlate 2010-07 2010-10 yes yes yes
 lake exe ppnshared 2011-02 verified-shared 20000000 70 100
+lake exe ppnsharedadjust 2012-03 verified-truck 20000000 14000000 60 100
 
 # Typed abstentions instead of silent defaults (exit code 1)
 lake exe pph17 2023 0

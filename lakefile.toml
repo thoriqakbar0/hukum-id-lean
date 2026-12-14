@@ -1,6 +1,6 @@
 name = "hukum_id"
 version = "0.1.0"
-defaultTargets = ["HukumID", "HukumIDTests", "KUP3DateTests", "PPNBalanceTests", "PPNLateCreditTests", "PPNSharedInputTests"]
+defaultTargets = ["HukumID", "HukumIDTests", "KUP3DateTests", "PPNBalanceTests", "PPNLateCreditTests", "PPNSharedInputTests", "PPNSharedAdjustmentTests"]
 
 [[lean_lib]]
 name = "HukumID"
@@ -68,4 +68,13 @@ srcDir = "app"
 
 [[lean_lib]]
 name = "PPNSharedInputTests"
+srcDir = "test"
+
+[[lean_exe]]
+name = "ppnsharedadjust"
+root = "PPNSharedAdjustmentMain"
+srcDir = "app"
+
+[[lean_lib]]
+name = "PPNSharedAdjustmentTests"
 srcDir = "test"
