@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Walk through the 2022 consultant example and explain why a missing credit can stop the calculation.
+
 - Add `ppnbalance` for the May–June 2010 PPN carry-forward example and directly attributed input tax under Pasal 9.
 
 - Add a local OCRia-nano-1 workflow for extracting unreviewed, page-linked text from checksum-verified law PDFs.
