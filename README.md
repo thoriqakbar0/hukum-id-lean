@@ -5,8 +5,12 @@ result to the articles of law it uses.
 
 ## What does it mean to verify a law?
 
-When does a taxpayer still owe income tax after credits? For the 2022
-consultant example, I separate three questions.
+In [*what it would mean to compile the law*](https://michaelbommarito.com/blog/compiling-the-law/),
+Michael Bommarito explains the difference between linking to a statute and
+writing code that applies it.
+
+Take Pasal 29. When does a taxpayer still owe income tax after credits?
+For the 2022 consultant example, I separate three questions.
 
 1. **Which text applies?** Trace Pasal 29 of Indonesia's Income Tax Law
    through its [amendment history](docs/pph-annual-balance.md) to check
@@ -192,8 +196,8 @@ to their PDF pages.
 
 ## Sources and scope
 
-The [compilation criteria](docs/compiling-law.md) adapt
-[Michael Bommarito's five levels](https://michaelbommarito.com/blog/compiling-the-law/).
+The [compilation criteria](docs/compiling-law.md) adapt Michael Bommarito's
+five levels to Indonesian law.
 Use these guides to check a model against its sources.
 
 - The [coverage plan](docs/coverage.md) explains how to count provisions. The
