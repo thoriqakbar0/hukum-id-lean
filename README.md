@@ -5,34 +5,86 @@ result to the articles of law it uses.
 
 ## What does it mean to verify a law?
 
+Suppose your income tax for 2022 is Rp5,186,250. When do you still
+owe money under Pasal 29 of Indonesia's Income Tax Law?
+
+Keep the tax fixed. [Change the credits by one rupiah](#try-one-rupiah-on-either-side).
+
+| Eligible credits | Result |
+| ---: | --- |
+| Rp5,186,249 | You owe Rp1 under Pasal 29. |
+| Rp5,186,250 | Your credits cover the tax exactly. |
+| Rp5,186,251 | You have Rp1 in excess credits under Pasal 28A. |
+
+The middle row caught a mistake I put in the code. I could still
+reproduce the tax office's example with that mistake in place.
+
+### How two rules gave the same answer
+
+[Pasal 29](https://jdih.kemenkeu.go.id/api/download/FullText/2008/36TAHUN2008UU.htm)
+says *lebih besar daripada*, or *greater than*. In a copy of the rule,
+I changed `credits < tax` to `credits ≤ tax`. At equality, the second
+version reported **a shortfall of Rp0**. Both versions put the amount
+due at zero. They disagreed about whether Pasal 29 applied.
+
+In the [2022 consultant example from Indonesia's tax office (DJP)](https://pajak.go.id/index.php/en/node/37829),
+the consultant had Rp2,148,000 in credits against Rp5,186,250 in tax.
+Both versions gave DJP's answer of **Rp3,038,250**. The credits fell
+short, so the example never tested what happens at equality.
+
+I asked Lean to check whether the model reports a shortfall if and only
+if tax exceeds credits. The [proof](HukumID/Tax/PPhAnnualBalanceRule.lean)
+covers every pair of nonnegative amounts in whole rupiah. Lean accepted
+the proof for `<` and rejected it for `≤`.
+
 In [*what it would mean to compile the law*](https://michaelbommarito.com/blog/compiling-the-law/),
-Michael Bommarito explains the difference between linking to a statute and
-writing code that applies it.
+Michael Bommarito separates [five kinds of work](docs/compiling-law.md).
+You find the law in force, follow its references, give its terms a precise
+meaning, and write a rule you can run. The fifth question is who gets to
+decide the facts and what legal weight the answer carries.
 
-Take Pasal 29. When does a taxpayer still owe income tax after credits?
-For the 2022 consultant example, I separate three questions.
+I can prove when the code reports a shortfall and still get the law wrong.
 
-1. **Which text applies?** Trace Pasal 29 of Indonesia's Income Tax Law
-   through its [amendment history](docs/pph-annual-balance.md) to check
-   which wording the model uses for 2022.
-2. **What happens in this case?** The [model](HukumID/Tax/PPhAnnualBalance.lean)
-   calculates the consultant's tax, applies the eligible credits and reports
-   a shortfall under Pasal 29.
-3. **Does the code follow that rule in every case it covers?** Lean checks
-   [a proof](HukumID/Tax/PPhAnnualBalanceRule.lean) that the model reports a
-   shortfall if and only if the tax exceeds the eligible credits.
+### Which text did I use?
 
-That proof would still hold if I entered the wrong tax rate. A reviewer
-must compare the [rates in the model](HukumID/Tax/PPh17.lean) with the
-statute and check whether the rule applies to the taxpayer.
+For the 2022 tax year, I traced Pasal 29 back to the 2008 amendment.
+Pasal 29 refers to Pasal 28(1) for the credits a taxpayer can count.
+
+I found a discrepancy in two copies of Pasal 28(1)(f). The
+[Finance Ministry's HTML](https://jdih.kemenkeu.go.id/api/download/fulltext/1994/10TAHUN~1994UUHAL3.HTM)
+points to Pasal 25(5). The [published PDF](https://peraturan.go.id/files/uu10-1994.pdf#page=50)
+points to Pasal 26(5). Both provisions exist. Checking that every
+reference points to an existing provision would miss the error.
+
+You can [compare the two texts](docs/pph-annual-balance.md#governing-text-and-source-comparison)
+and [trace the amendments through 2022](docs/pph-annual-balance.md).
+
+### What can the proof miss?
+
+I could put the wrong [tax rate](HukumID/Tax/PPh17.lean) in the model
+and that same proof would still hold. The proof starts with the tax
+amount. It says nothing about how I got it.
+
+The same limit applies to the credits. The [model](HukumID/Tax/PPhAnnualBalance.lean)
+takes a total you supply. It never decides which payments qualify.
+That's why the two copies of Pasal 28 can disagree without changing
+the answer you get here.
+
+Suppose the consultant gets a bill for the full Rp5,186,250. They ask,
+"Where's the Rp2,148,000 my client already withheld?" Showing them the
+proof answers nothing. You need the withholding records and a reading of
+Pasal 28. Lean has no authority to settle that dispute.
+
+That's why the program [gives no balance](#what-happens-if-you-leave-out-the-credits)
+when you leave out the credits. Treating a missing record as zero would
+add Rp2,148,000 to the bill.
 
 No lawyer has independently reviewed these models. Don't use them to file a
 tax return.
 
 ## Check a 2022 income tax calculation
 
-Treating missing tax credits as zero would overstate the balance by
-**Rp2,148,000** in the Indonesian tax office's
+Try the three credit amounts above, then reproduce the
 [consultant example](docs/pph-annual-balance.md#verification).
 
 Install [Elan](https://github.com/leanprover/elan), then clone the repository.
@@ -54,9 +106,29 @@ export LEAN_CC=/usr/bin/clang
 export LIBRARY_PATH="$(lean --print-prefix)/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
 ```
 
-Use Rp74,575,000 in taxable income (*Penghasilan Kena Pajak*) and Rp2,148,000 in
-credits. Both belong to 2022. The `verified` argument means you checked the
-credits yourself.
+### Try one rupiah on either side
+
+Use the same taxable income (*Penghasilan Kena Pajak*) of Rp74,575,000
+in each run. The model calculates Rp5,186,250 in tax. Vary only the
+credits. The `verified` argument means you checked the credits yourself.
+
+```sh
+lake exe pphbalance 2022 74575000 verified 2022 5186249
+lake exe pphbalance 2022 74575000 verified 2022 5186250
+lake exe pphbalance 2022 74575000 verified 2022 5186251
+```
+
+Compare the balance line from each run.
+
+```text
+Shortfall (Pasal 29): Rp1
+Exact balance: Rp0
+Excess credits (Pasal 28A): Rp1
+```
+
+### Reproduce DJP's consultant example
+
+Keep the same income. Use the Rp2,148,000 in credits from DJP's example.
 
 ```sh
 lake exe pphbalance 2022 74575000 verified 2022 2148000
@@ -113,12 +185,6 @@ The [annual balance model](HukumID/Tax/PPhAnnualBalance.lean) assumes an
 ordinary domestic individual for the full 2022 tax year. You supply taxable
 income and eligible credits. The [case notes](docs/pph-annual-balance.md)
 explain why credit eligibility and refund decisions fall outside the model.
-
-I found
-[two different references in Pasal 28(1)(f)](docs/pph-annual-balance.md#governing-text-and-source-comparison).
-The ministry's HTML points to Pasal 25(5). The enacted PDF points to Pasal
-26(5). Either way, the calculation above gives the same answer because I
-supplied the credit total.
 
 ## Other calculations you can run
 
