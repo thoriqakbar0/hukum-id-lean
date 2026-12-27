@@ -5,17 +5,25 @@ result to the articles of law it uses.
 
 ## What does it mean to verify a law?
 
-We translate a specific edition of a legal rule into code. Lean checks proofs
-about how that code behaves.
+When does a taxpayer still owe income tax after credits? For the 2022
+consultant example, I separate three questions.
 
-For example, can the 2022 income tax model ever calculate **less tax for a
-higher taxable income**? The [`hppTax_monotone` proof](HukumID/Tax/PPh17.lean)
-rules that out for every pair of nonnegative incomes in whole rupiah.
+1. **Which text applies?** Trace Pasal 29 of Indonesia's Income Tax Law
+   through its [amendment history](docs/pph-annual-balance.md) to check
+   which wording the model uses for 2022.
+2. **What happens in this case?** The [model](HukumID/Tax/PPhAnnualBalance.lean)
+   calculates the consultant's tax, applies the eligible credits and reports
+   a shortfall under Pasal 29.
+3. **Does the code follow that rule in every case it covers?** Lean checks
+   [a proof](HukumID/Tax/PPhAnnualBalanceRule.lean) that the model reports a
+   shortfall if and only if the tax exceeds the eligible credits.
 
-A model with the wrong tax rate could still pass that check. Someone has to
-compare the code with the statute and decide whether the rule applies to the
-case. No lawyer has independently reviewed these models. Don't use them to file
-a tax return.
+That proof would still hold if I entered the wrong tax rate. A reviewer
+must compare the [rates in the model](HukumID/Tax/PPh17.lean) with the
+statute and check whether the rule applies to the taxpayer.
+
+No lawyer has independently reviewed these models. Don't use them to file a
+tax return.
 
 ## Check a 2022 income tax calculation
 
