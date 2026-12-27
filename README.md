@@ -1,10 +1,21 @@
 # Hukum Indonesia Lean
 
-Run Indonesian tax examples locally in Lean 4. Trace each result to the law it
-uses.
+Run historical Indonesian tax calculations locally in Lean 4. Trace each
+result to the articles of law it uses.
 
-These models cover selected historical cases. No lawyer has independently
-reviewed them. Don't use them to file a tax return.
+## What does it mean to verify a law?
+
+We translate a specific edition of a legal rule into code. Lean checks proofs
+about how that code behaves.
+
+For example, can the 2022 income tax model ever calculate **less tax for a
+higher taxable income**? The [`hppTax_monotone` proof](HukumID/Tax/PPh17.lean)
+rules that out for every pair of nonnegative incomes in whole rupiah.
+
+A model with the wrong tax rate could still pass that check. Someone has to
+compare the code with the statute and decide whether the rule applies to the
+case. No lawyer has independently reviewed these models. Don't use them to file
+a tax return.
 
 ## Check a 2022 income tax calculation
 
